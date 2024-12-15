@@ -3,7 +3,7 @@
 
 #include "../proto/common.pb.h"
 
-HandlerManager::HandlerManager() : pServer(nullptr)
+HandlerManager::HandlerManager()
 {
 }
 
@@ -17,22 +17,18 @@ HandlerManager& HandlerManager::getInstance()
     return instance;
 }
 
-void HandlerManager::initHandle() 
+void HandlerManager::initHandlers() 
 {
     AddHandler(base::MessageType::CLIENT2SERVER_COMMONMESSAGE_REQ, &HandlerManager::onCommonMessage);
     AddHandler(base::MessageType::CLIENT2SERVER_PLAYERLOGIN_REQ , &HandlerManager::onPlayerLogin);
+    AddHandler(base::MessageType::CLIENT2SERVER_HEARTBEAT_REQ, &HandlerManager::onHeartBeat);
     AddHandler(base::MessageType::CLIENT2SERVER_GETRANDWEAPONINFO_REQ, &HandlerManager::onGetRandWeaponInfo);
     AddHandler(base::MessageType::CLIENT2SERVER_SELECTRANDWEAPON_REQ, &HandlerManager::onSelectRandWeapon);
     AddHandler(base::MessageType::CLIENT2SERVER_GETPLAYERINFO_REQ, &HandlerManager::onGetPlayerInfo);
     AddHandler(base::MessageType::CLIENT2SERVER_GETSCENEREWARDINFO_REQ, &HandlerManager::onGetSceneRewardInfo);
 }
 
-void HandlerManager::setServerInstance(WebSocketServer* serverInstance) 
-{
-    pServer = serverInstance;
-}
-
-void HandlerManager::handleMessage(websocketpp::connection_hdl hdl, const std::string& payload) 
+void HandlerManager::handleMessage(const std::string &sessionId, const std::string& payload)
 {
     // 首先解析出消息类型
     base::Client2Server_CommonMessage_Req req;
@@ -51,7 +47,7 @@ void HandlerManager::handleMessage(websocketpp::connection_hdl hdl, const std::s
     {
         try {
             // 调用处理函数，并传递连接句柄
-            it->second(hdl, payload);
+            it->second(sessionId, payload);
         } catch (const std::exception& ex) {
             LOG_ERROR("message type %d handler error:%s", static_cast<int>(msgType), ex.what());
         }
@@ -62,7 +58,7 @@ void HandlerManager::handleMessage(websocketpp::connection_hdl hdl, const std::s
     }
 }
 
-void HandlerManager::onCommonMessage(websocketpp::connection_hdl hdl, const base::Client2Server_CommonMessage_Req& msg)
+void HandlerManager::onCommonMessage(const std::string &sessionId, const base::Client2Server_CommonMessage_Req& msg)
 {
     LOG_INFO("OnCommonMessage: %s", msg.data().c_str());
 
@@ -76,11 +72,10 @@ void HandlerManager::onCommonMessage(websocketpp::connection_hdl hdl, const base
         return;
     }
 
-    if (pServer) 
-        pServer->sendMessageByHandle(hdl, responsePayload);
+    WebSocketServer::getInstance().sendMessageToClient(sessionId, responsePayload);
 }
 
-void HandlerManager::onPlayerLogin(websocketpp::connection_hdl hdl, const base::Client2Server_PlayerLogin_Req& msg)
+void HandlerManager::onPlayerLogin(const std::string &sessionId, const base::Client2Server_PlayerLogin_Req& msg)
 {
     LOG_INFO("onPlayerLogin");
     // 处理选择随机武器的逻辑
@@ -118,11 +113,28 @@ void HandlerManager::onPlayerLogin(websocketpp::connection_hdl hdl, const base::
         return;
     }
 
-    if (pServer) 
-        pServer->sendMessageByHandle(hdl, responsePayload);
+    WebSocketServer::getInstance().sendMessageToClient(sessionId, responsePayload);
 }
 
-void HandlerManager::onGetRandWeaponInfo(websocketpp::connection_hdl hdl, const base::Client2Server_GetRandWeaponInfo_Req& msg)
+void HandlerManager::onHeartBeat(const std::string &sessionId, const base::Client2Server_HeartBeat_Req& msg)
+{
+    LOG_INFO("onHeartBeat");
+    base::Server2Client_HeartBeat_Res response;
+    response.set_error(COMMON_SUCCESS);
+    response.set_timestamp(msg.timestamp());
+
+    std::string responsePayload;
+    if (!response.SerializeToString(&responsePayload))
+    {
+        LOG_ERROR("Failed to serialize response.");
+        return;
+    }
+
+    WebSocketServer::getInstance().sendMessageToClient(sessionId, responsePayload);
+    WebSocketServer::getInstance().updateSessionHeartBeat(sessionId);
+}
+
+void HandlerManager::onGetRandWeaponInfo(const std::string &sessionId, const base::Client2Server_GetRandWeaponInfo_Req& msg)
 {
     LOG_INFO("OnGetRandWeaponInfo");
     // 处理随机武器信息请求的逻辑
@@ -140,11 +152,10 @@ void HandlerManager::onGetRandWeaponInfo(websocketpp::connection_hdl hdl, const 
         return;
     }
 
-    if (pServer) 
-        pServer->sendMessageByHandle(hdl, responsePayload);
+    WebSocketServer::getInstance().sendMessageToClient(sessionId, responsePayload);
 }
 
-void HandlerManager::onSelectRandWeapon(websocketpp::connection_hdl hdl, const base::Client2Server_SelectRandWeapon_Req& msg)
+void HandlerManager::onSelectRandWeapon(const std::string &sessionId, const base::Client2Server_SelectRandWeapon_Req& msg)
 {
     LOG_INFO("OnSelectRandWeapon");
     // 处理选择随机武器的逻辑
@@ -158,14 +169,12 @@ void HandlerManager::onSelectRandWeapon(websocketpp::connection_hdl hdl, const b
         return;
     }
 
-    if (pServer) 
-        pServer->sendMessageByHandle(hdl, responsePayload);
+    WebSocketServer::getInstance().sendMessageToClient(sessionId, responsePayload);
 }
 
-void HandlerManager::onGetPlayerInfo(websocketpp::connection_hdl hdl, const base::Client2Server_GetPlayerInfo_Req& msg)
+void HandlerManager::onGetPlayerInfo(const std::string &sessionId, const base::Client2Server_GetPlayerInfo_Req& msg)
 {
     LOG_INFO("OnGetPlayerInfo");
-    // 处理获取玩家信息的逻辑
     base::Server2Client_GetPlayerInfo_Res response;
     response.set_error(COMMON_SUCCESS);
 
@@ -176,11 +185,10 @@ void HandlerManager::onGetPlayerInfo(websocketpp::connection_hdl hdl, const base
         return;
     }
 
-    if (pServer) 
-        pServer->sendMessageByHandle(hdl, responsePayload);
+    WebSocketServer::getInstance().sendMessageToClient(sessionId, responsePayload);
 }
 
-void HandlerManager::onGetSceneRewardInfo(websocketpp::connection_hdl hdl, const base::Client2Server_GetSceneRewardInfo_Req& msg)
+void HandlerManager::onGetSceneRewardInfo(const std::string &sessionId, const base::Client2Server_GetSceneRewardInfo_Req& msg)
 {
     LOG_INFO("OnGetSceneRewardInfo");
     // 处理场景奖励信息的逻辑
@@ -194,6 +202,5 @@ void HandlerManager::onGetSceneRewardInfo(websocketpp::connection_hdl hdl, const
         return;
     }
 
-    if (pServer) 
-        pServer->sendMessageByHandle(hdl, responsePayload);
+    WebSocketServer::getInstance().sendMessageToClient(sessionId, responsePayload);
 }

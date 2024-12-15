@@ -33,6 +33,12 @@ const ::google::protobuf::internal::GeneratedMessageReflection*
 const ::google::protobuf::Descriptor* Server2Client_PlayerLogin_Res_descriptor_ = NULL;
 const ::google::protobuf::internal::GeneratedMessageReflection*
   Server2Client_PlayerLogin_Res_reflection_ = NULL;
+const ::google::protobuf::Descriptor* Client2Server_HeartBeat_Req_descriptor_ = NULL;
+const ::google::protobuf::internal::GeneratedMessageReflection*
+  Client2Server_HeartBeat_Req_reflection_ = NULL;
+const ::google::protobuf::Descriptor* Server2Client_HeartBeat_Res_descriptor_ = NULL;
+const ::google::protobuf::internal::GeneratedMessageReflection*
+  Server2Client_HeartBeat_Res_reflection_ = NULL;
 const ::google::protobuf::Descriptor* Client2Server_GetRandWeaponInfo_Req_descriptor_ = NULL;
 const ::google::protobuf::internal::GeneratedMessageReflection*
   Client2Server_GetRandWeaponInfo_Req_reflection_ = NULL;
@@ -137,7 +143,39 @@ void protobuf_AssignDesc_base_2eproto() {
       sizeof(Server2Client_PlayerLogin_Res),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_PlayerLogin_Res, _internal_metadata_),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_PlayerLogin_Res, _is_default_instance_));
-  Client2Server_GetRandWeaponInfo_Req_descriptor_ = file->message_type(4);
+  Client2Server_HeartBeat_Req_descriptor_ = file->message_type(4);
+  static const int Client2Server_HeartBeat_Req_offsets_[2] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_HeartBeat_Req, type_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_HeartBeat_Req, timestamp_),
+  };
+  Client2Server_HeartBeat_Req_reflection_ =
+    ::google::protobuf::internal::GeneratedMessageReflection::NewGeneratedMessageReflection(
+      Client2Server_HeartBeat_Req_descriptor_,
+      Client2Server_HeartBeat_Req::default_instance_,
+      Client2Server_HeartBeat_Req_offsets_,
+      -1,
+      -1,
+      -1,
+      sizeof(Client2Server_HeartBeat_Req),
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_HeartBeat_Req, _internal_metadata_),
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_HeartBeat_Req, _is_default_instance_));
+  Server2Client_HeartBeat_Res_descriptor_ = file->message_type(5);
+  static const int Server2Client_HeartBeat_Res_offsets_[2] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_HeartBeat_Res, error_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_HeartBeat_Res, timestamp_),
+  };
+  Server2Client_HeartBeat_Res_reflection_ =
+    ::google::protobuf::internal::GeneratedMessageReflection::NewGeneratedMessageReflection(
+      Server2Client_HeartBeat_Res_descriptor_,
+      Server2Client_HeartBeat_Res::default_instance_,
+      Server2Client_HeartBeat_Res_offsets_,
+      -1,
+      -1,
+      -1,
+      sizeof(Server2Client_HeartBeat_Res),
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_HeartBeat_Res, _internal_metadata_),
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_HeartBeat_Res, _is_default_instance_));
+  Client2Server_GetRandWeaponInfo_Req_descriptor_ = file->message_type(6);
   static const int Client2Server_GetRandWeaponInfo_Req_offsets_[1] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_GetRandWeaponInfo_Req, type_),
   };
@@ -152,7 +190,7 @@ void protobuf_AssignDesc_base_2eproto() {
       sizeof(Client2Server_GetRandWeaponInfo_Req),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_GetRandWeaponInfo_Req, _internal_metadata_),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_GetRandWeaponInfo_Req, _is_default_instance_));
-  Server2Client_GetRandWeaponInfo_Res_descriptor_ = file->message_type(5);
+  Server2Client_GetRandWeaponInfo_Res_descriptor_ = file->message_type(7);
   static const int Server2Client_GetRandWeaponInfo_Res_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_GetRandWeaponInfo_Res, error_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_GetRandWeaponInfo_Res, weapons_),
@@ -168,7 +206,7 @@ void protobuf_AssignDesc_base_2eproto() {
       sizeof(Server2Client_GetRandWeaponInfo_Res),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_GetRandWeaponInfo_Res, _internal_metadata_),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_GetRandWeaponInfo_Res, _is_default_instance_));
-  Client2Server_SelectRandWeapon_Req_descriptor_ = file->message_type(6);
+  Client2Server_SelectRandWeapon_Req_descriptor_ = file->message_type(8);
   static const int Client2Server_SelectRandWeapon_Req_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_SelectRandWeapon_Req, type_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_SelectRandWeapon_Req, weapon_id_),
@@ -184,7 +222,7 @@ void protobuf_AssignDesc_base_2eproto() {
       sizeof(Client2Server_SelectRandWeapon_Req),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_SelectRandWeapon_Req, _internal_metadata_),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_SelectRandWeapon_Req, _is_default_instance_));
-  Server2Client_SelectRandWeapon_Res_descriptor_ = file->message_type(7);
+  Server2Client_SelectRandWeapon_Res_descriptor_ = file->message_type(9);
   static const int Server2Client_SelectRandWeapon_Res_offsets_[1] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_SelectRandWeapon_Res, error_),
   };
@@ -199,7 +237,7 @@ void protobuf_AssignDesc_base_2eproto() {
       sizeof(Server2Client_SelectRandWeapon_Res),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_SelectRandWeapon_Res, _internal_metadata_),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_SelectRandWeapon_Res, _is_default_instance_));
-  Server2Client_UpdatePlayInfo_Ntf_descriptor_ = file->message_type(8);
+  Server2Client_UpdatePlayInfo_Ntf_descriptor_ = file->message_type(10);
   static const int Server2Client_UpdatePlayInfo_Ntf_offsets_[1] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_UpdatePlayInfo_Ntf, player_),
   };
@@ -214,7 +252,7 @@ void protobuf_AssignDesc_base_2eproto() {
       sizeof(Server2Client_UpdatePlayInfo_Ntf),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_UpdatePlayInfo_Ntf, _internal_metadata_),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_UpdatePlayInfo_Ntf, _is_default_instance_));
-  Client2Server_GetPlayerInfo_Req_descriptor_ = file->message_type(9);
+  Client2Server_GetPlayerInfo_Req_descriptor_ = file->message_type(11);
   static const int Client2Server_GetPlayerInfo_Req_offsets_[1] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_GetPlayerInfo_Req, type_),
   };
@@ -229,7 +267,7 @@ void protobuf_AssignDesc_base_2eproto() {
       sizeof(Client2Server_GetPlayerInfo_Req),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_GetPlayerInfo_Req, _internal_metadata_),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_GetPlayerInfo_Req, _is_default_instance_));
-  Server2Client_GetPlayerInfo_Res_descriptor_ = file->message_type(10);
+  Server2Client_GetPlayerInfo_Res_descriptor_ = file->message_type(12);
   static const int Server2Client_GetPlayerInfo_Res_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_GetPlayerInfo_Res, error_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_GetPlayerInfo_Res, player_),
@@ -245,7 +283,7 @@ void protobuf_AssignDesc_base_2eproto() {
       sizeof(Server2Client_GetPlayerInfo_Res),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_GetPlayerInfo_Res, _internal_metadata_),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_GetPlayerInfo_Res, _is_default_instance_));
-  Client2Server_GetSceneRewardInfo_Req_descriptor_ = file->message_type(11);
+  Client2Server_GetSceneRewardInfo_Req_descriptor_ = file->message_type(13);
   static const int Client2Server_GetSceneRewardInfo_Req_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_GetSceneRewardInfo_Req, type_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_GetSceneRewardInfo_Req, scene_id_),
@@ -261,7 +299,7 @@ void protobuf_AssignDesc_base_2eproto() {
       sizeof(Client2Server_GetSceneRewardInfo_Req),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_GetSceneRewardInfo_Req, _internal_metadata_),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_GetSceneRewardInfo_Req, _is_default_instance_));
-  Server2Client_GetSceneRewardInfo_Res_descriptor_ = file->message_type(12);
+  Server2Client_GetSceneRewardInfo_Res_descriptor_ = file->message_type(14);
   static const int Server2Client_GetSceneRewardInfo_Res_offsets_[2] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_GetSceneRewardInfo_Res, error_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_GetSceneRewardInfo_Res, rewards_),
@@ -300,6 +338,10 @@ void protobuf_RegisterTypes(const ::std::string&) {
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
       Server2Client_PlayerLogin_Res_descriptor_, &Server2Client_PlayerLogin_Res::default_instance());
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
+      Client2Server_HeartBeat_Req_descriptor_, &Client2Server_HeartBeat_Req::default_instance());
+  ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
+      Server2Client_HeartBeat_Res_descriptor_, &Server2Client_HeartBeat_Res::default_instance());
+  ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
       Client2Server_GetRandWeaponInfo_Req_descriptor_, &Client2Server_GetRandWeaponInfo_Req::default_instance());
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
       Server2Client_GetRandWeaponInfo_Res_descriptor_, &Server2Client_GetRandWeaponInfo_Res::default_instance());
@@ -330,6 +372,10 @@ void protobuf_ShutdownFile_base_2eproto() {
   delete Client2Server_PlayerLogin_Req_reflection_;
   delete Server2Client_PlayerLogin_Res::default_instance_;
   delete Server2Client_PlayerLogin_Res_reflection_;
+  delete Client2Server_HeartBeat_Req::default_instance_;
+  delete Client2Server_HeartBeat_Req_reflection_;
+  delete Server2Client_HeartBeat_Res::default_instance_;
+  delete Server2Client_HeartBeat_Res_reflection_;
   delete Client2Server_GetRandWeaponInfo_Req::default_instance_;
   delete Client2Server_GetRandWeaponInfo_Req_reflection_;
   delete Server2Client_GetRandWeaponInfo_Res::default_instance_;
@@ -368,7 +414,11 @@ void protobuf_AddDesc_base_2eproto() {
     "\021.base.MessageType\022\016\n\006charid\030\002 \001(\t\"e\n\035Se"
     "rver2Client_PlayerLogin_Res\022\031\n\005error\030\001 \001"
     "(\0162\n.ErrorType\022\016\n\006charid\030\002 \001(\t\022\031\n\004info\030\003"
-    " \001(\0132\013.PlayerInfo\"F\n#Client2Server_GetRa"
+    " \001(\0132\013.PlayerInfo\"Q\n\033Client2Server_Heart"
+    "Beat_Req\022\037\n\004type\030\001 \001(\0162\021.base.MessageTyp"
+    "e\022\021\n\ttimestamp\030\002 \001(\003\"K\n\033Server2Client_He"
+    "artBeat_Res\022\031\n\005error\030\001 \001(\0162\n.ErrorType\022\021"
+    "\n\ttimestamp\030\002 \001(\003\"F\n#Client2Server_GetRa"
     "ndWeaponInfo_Req\022\037\n\004type\030\001 \001(\0162\021.base.Me"
     "ssageType\"e\n#Server2Client_GetRandWeapon"
     "Info_Res\022\031\n\005error\030\001 \001(\0162\n.ErrorType\022#\n\007w"
@@ -387,26 +437,29 @@ void protobuf_AddDesc_base_2eproto() {
     "Type\022\020\n\010scene_id\030\002 \001(\r\"_\n$Server2Client_"
     "GetSceneRewardInfo_Res\022\031\n\005error\030\001 \001(\0162\n."
     "ErrorType\022\034\n\007rewards\030\002 \003(\0132\013.RewardInfo*"
-    "\203\004\n\013MessageType\022#\n\037CLIENT2SERVER_COMMONM"
+    "\316\004\n\013MessageType\022#\n\037CLIENT2SERVER_COMMONM"
     "ESSAGE_REQ\020\000\022#\n\037SERVER2CLIENT_COMMONMESS"
     "AGE_RES\020\001\022!\n\035CLIENT2SERVER_PLAYERLOGIN_R"
     "EQ\020\002\022!\n\035SERVER2CLIENT_PLAYERLOGIN_RES\020\003\022"
-    "\'\n#CLIENT2SERVER_GETRANDWEAPONINFO_REQ\020\004"
-    "\022\'\n#SERVER2CLIENT_GETRANDWEAPONINFO_RES\020"
-    "\005\022&\n\"CLIENT2SERVER_SELECTRANDWEAPON_REQ\020"
-    "\006\022&\n\"SERVER2CLIENT_SELECTRANDWEAPON_RES\020"
-    "\007\022$\n SERVER2CLIENT_UPDATEPLAYINFO_NTF\020\010\022"
-    "#\n\037CLIENT2SERVER_GETPLAYERINFO_REQ\020\t\022#\n\037"
-    "SERVER2CLIENT_GETPLAYERINFO_RES\020\n\022(\n$CLI"
-    "ENT2SERVER_GETSCENEREWARDINFO_REQ\020\013\022(\n$S"
-    "ERVER2CLIENT_GETSCENEREWARDINFO_RES\020\014b\006p"
-    "roto3", 1645);
+    "\037\n\033CLIENT2SERVER_HEARTBEAT_REQ\020\004\022\037\n\033SERV"
+    "ER2CLIENT_HEARTBEAT_RES\020\005\022(\n#CLIENT2SERV"
+    "ER_GETRANDWEAPONINFO_REQ\020\351\007\022(\n#SERVER2CL"
+    "IENT_GETRANDWEAPONINFO_RES\020\352\007\022\'\n\"CLIENT2"
+    "SERVER_SELECTRANDWEAPON_REQ\020\353\007\022\'\n\"SERVER"
+    "2CLIENT_SELECTRANDWEAPON_RES\020\354\007\022%\n SERVE"
+    "R2CLIENT_UPDATEPLAYINFO_NTF\020\355\007\022$\n\037CLIENT"
+    "2SERVER_GETPLAYERINFO_REQ\020\356\007\022$\n\037SERVER2C"
+    "LIENT_GETPLAYERINFO_RES\020\357\007\022)\n$CLIENT2SER"
+    "VER_GETSCENEREWARDINFO_REQ\020\360\007\022)\n$SERVER2"
+    "CLIENT_GETSCENEREWARDINFO_RES\020\361\007b\006proto3", 1880);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "base.proto", &protobuf_RegisterTypes);
   Client2Server_CommonMessage_Req::default_instance_ = new Client2Server_CommonMessage_Req();
   Server2Client_CommonMessage_Res::default_instance_ = new Server2Client_CommonMessage_Res();
   Client2Server_PlayerLogin_Req::default_instance_ = new Client2Server_PlayerLogin_Req();
   Server2Client_PlayerLogin_Res::default_instance_ = new Server2Client_PlayerLogin_Res();
+  Client2Server_HeartBeat_Req::default_instance_ = new Client2Server_HeartBeat_Req();
+  Server2Client_HeartBeat_Res::default_instance_ = new Server2Client_HeartBeat_Res();
   Client2Server_GetRandWeaponInfo_Req::default_instance_ = new Client2Server_GetRandWeaponInfo_Req();
   Server2Client_GetRandWeaponInfo_Res::default_instance_ = new Server2Client_GetRandWeaponInfo_Res();
   Client2Server_SelectRandWeapon_Req::default_instance_ = new Client2Server_SelectRandWeapon_Req();
@@ -420,6 +473,8 @@ void protobuf_AddDesc_base_2eproto() {
   Server2Client_CommonMessage_Res::default_instance_->InitAsDefaultInstance();
   Client2Server_PlayerLogin_Req::default_instance_->InitAsDefaultInstance();
   Server2Client_PlayerLogin_Res::default_instance_->InitAsDefaultInstance();
+  Client2Server_HeartBeat_Req::default_instance_->InitAsDefaultInstance();
+  Server2Client_HeartBeat_Res::default_instance_->InitAsDefaultInstance();
   Client2Server_GetRandWeaponInfo_Req::default_instance_->InitAsDefaultInstance();
   Server2Client_GetRandWeaponInfo_Res::default_instance_->InitAsDefaultInstance();
   Client2Server_SelectRandWeapon_Req::default_instance_->InitAsDefaultInstance();
@@ -450,13 +505,15 @@ bool MessageType_IsValid(int value) {
     case 3:
     case 4:
     case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
+    case 1001:
+    case 1002:
+    case 1003:
+    case 1004:
+    case 1005:
+    case 1006:
+    case 1007:
+    case 1008:
+    case 1009:
       return true;
     default:
       return false;
@@ -1897,6 +1954,630 @@ void Server2Client_PlayerLogin_Res::set_allocated_info(::PlayerInfo* info) {
     
   }
   // @@protoc_insertion_point(field_set_allocated:base.Server2Client_PlayerLogin_Res.info)
+}
+
+#endif  // PROTOBUF_INLINE_NOT_IN_HEADERS
+
+// ===================================================================
+
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+const int Client2Server_HeartBeat_Req::kTypeFieldNumber;
+const int Client2Server_HeartBeat_Req::kTimestampFieldNumber;
+#endif  // !defined(_MSC_VER) || _MSC_VER >= 1900
+
+Client2Server_HeartBeat_Req::Client2Server_HeartBeat_Req()
+  : ::google::protobuf::Message(), _internal_metadata_(NULL) {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:base.Client2Server_HeartBeat_Req)
+}
+
+void Client2Server_HeartBeat_Req::InitAsDefaultInstance() {
+  _is_default_instance_ = true;
+}
+
+Client2Server_HeartBeat_Req::Client2Server_HeartBeat_Req(const Client2Server_HeartBeat_Req& from)
+  : ::google::protobuf::Message(),
+    _internal_metadata_(NULL) {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:base.Client2Server_HeartBeat_Req)
+}
+
+void Client2Server_HeartBeat_Req::SharedCtor() {
+    _is_default_instance_ = false;
+  _cached_size_ = 0;
+  type_ = 0;
+  timestamp_ = GOOGLE_LONGLONG(0);
+}
+
+Client2Server_HeartBeat_Req::~Client2Server_HeartBeat_Req() {
+  // @@protoc_insertion_point(destructor:base.Client2Server_HeartBeat_Req)
+  SharedDtor();
+}
+
+void Client2Server_HeartBeat_Req::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+void Client2Server_HeartBeat_Req::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ::google::protobuf::Descriptor* Client2Server_HeartBeat_Req::descriptor() {
+  protobuf_AssignDescriptorsOnce();
+  return Client2Server_HeartBeat_Req_descriptor_;
+}
+
+const Client2Server_HeartBeat_Req& Client2Server_HeartBeat_Req::default_instance() {
+  if (default_instance_ == NULL) protobuf_AddDesc_base_2eproto();
+  return *default_instance_;
+}
+
+Client2Server_HeartBeat_Req* Client2Server_HeartBeat_Req::default_instance_ = NULL;
+
+Client2Server_HeartBeat_Req* Client2Server_HeartBeat_Req::New(::google::protobuf::Arena* arena) const {
+  Client2Server_HeartBeat_Req* n = new Client2Server_HeartBeat_Req;
+  if (arena != NULL) {
+    arena->Own(n);
+  }
+  return n;
+}
+
+void Client2Server_HeartBeat_Req::Clear() {
+// @@protoc_insertion_point(message_clear_start:base.Client2Server_HeartBeat_Req)
+#if defined(__clang__)
+#define ZR_HELPER_(f) \
+  _Pragma("clang diagnostic push") \
+  _Pragma("clang diagnostic ignored \"-Winvalid-offsetof\"") \
+  __builtin_offsetof(Client2Server_HeartBeat_Req, f) \
+  _Pragma("clang diagnostic pop")
+#else
+#define ZR_HELPER_(f) reinterpret_cast<char*>(\
+  &reinterpret_cast<Client2Server_HeartBeat_Req*>(16)->f)
+#endif
+
+#define ZR_(first, last) do {\
+  ::memset(&first, 0,\
+           ZR_HELPER_(last) - ZR_HELPER_(first) + sizeof(last));\
+} while (0)
+
+  ZR_(timestamp_, type_);
+
+#undef ZR_HELPER_
+#undef ZR_
+
+}
+
+bool Client2Server_HeartBeat_Req::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!GOOGLE_PREDICT_TRUE(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:base.Client2Server_HeartBeat_Req)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional .base.MessageType type = 1;
+      case 1: {
+        if (tag == 8) {
+          int value;
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   int, ::google::protobuf::internal::WireFormatLite::TYPE_ENUM>(
+                 input, &value)));
+          set_type(static_cast< ::base::MessageType >(value));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_timestamp;
+        break;
+      }
+
+      // optional int64 timestamp = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_timestamp:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int64, ::google::protobuf::internal::WireFormatLite::TYPE_INT64>(
+                 input, &timestamp_)));
+
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(input, tag));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:base.Client2Server_HeartBeat_Req)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:base.Client2Server_HeartBeat_Req)
+  return false;
+#undef DO_
+}
+
+void Client2Server_HeartBeat_Req::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:base.Client2Server_HeartBeat_Req)
+  // optional .base.MessageType type = 1;
+  if (this->type() != 0) {
+    ::google::protobuf::internal::WireFormatLite::WriteEnum(
+      1, this->type(), output);
+  }
+
+  // optional int64 timestamp = 2;
+  if (this->timestamp() != 0) {
+    ::google::protobuf::internal::WireFormatLite::WriteInt64(2, this->timestamp(), output);
+  }
+
+  // @@protoc_insertion_point(serialize_end:base.Client2Server_HeartBeat_Req)
+}
+
+::google::protobuf::uint8* Client2Server_HeartBeat_Req::InternalSerializeWithCachedSizesToArray(
+    bool deterministic, ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:base.Client2Server_HeartBeat_Req)
+  // optional .base.MessageType type = 1;
+  if (this->type() != 0) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteEnumToArray(
+      1, this->type(), target);
+  }
+
+  // optional int64 timestamp = 2;
+  if (this->timestamp() != 0) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt64ToArray(2, this->timestamp(), target);
+  }
+
+  // @@protoc_insertion_point(serialize_to_array_end:base.Client2Server_HeartBeat_Req)
+  return target;
+}
+
+int Client2Server_HeartBeat_Req::ByteSize() const {
+// @@protoc_insertion_point(message_byte_size_start:base.Client2Server_HeartBeat_Req)
+  int total_size = 0;
+
+  // optional .base.MessageType type = 1;
+  if (this->type() != 0) {
+    total_size += 1 +
+      ::google::protobuf::internal::WireFormatLite::EnumSize(this->type());
+  }
+
+  // optional int64 timestamp = 2;
+  if (this->timestamp() != 0) {
+    total_size += 1 +
+      ::google::protobuf::internal::WireFormatLite::Int64Size(
+        this->timestamp());
+  }
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void Client2Server_HeartBeat_Req::MergeFrom(const ::google::protobuf::Message& from) {
+// @@protoc_insertion_point(generalized_merge_from_start:base.Client2Server_HeartBeat_Req)
+  if (GOOGLE_PREDICT_FALSE(&from == this)) {
+    ::google::protobuf::internal::MergeFromFail(__FILE__, __LINE__);
+  }
+  const Client2Server_HeartBeat_Req* source = 
+      ::google::protobuf::internal::DynamicCastToGenerated<const Client2Server_HeartBeat_Req>(
+          &from);
+  if (source == NULL) {
+  // @@protoc_insertion_point(generalized_merge_from_cast_fail:base.Client2Server_HeartBeat_Req)
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+  // @@protoc_insertion_point(generalized_merge_from_cast_success:base.Client2Server_HeartBeat_Req)
+    MergeFrom(*source);
+  }
+}
+
+void Client2Server_HeartBeat_Req::MergeFrom(const Client2Server_HeartBeat_Req& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:base.Client2Server_HeartBeat_Req)
+  if (GOOGLE_PREDICT_FALSE(&from == this)) {
+    ::google::protobuf::internal::MergeFromFail(__FILE__, __LINE__);
+  }
+  if (from.type() != 0) {
+    set_type(from.type());
+  }
+  if (from.timestamp() != 0) {
+    set_timestamp(from.timestamp());
+  }
+}
+
+void Client2Server_HeartBeat_Req::CopyFrom(const ::google::protobuf::Message& from) {
+// @@protoc_insertion_point(generalized_copy_from_start:base.Client2Server_HeartBeat_Req)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void Client2Server_HeartBeat_Req::CopyFrom(const Client2Server_HeartBeat_Req& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:base.Client2Server_HeartBeat_Req)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool Client2Server_HeartBeat_Req::IsInitialized() const {
+
+  return true;
+}
+
+void Client2Server_HeartBeat_Req::Swap(Client2Server_HeartBeat_Req* other) {
+  if (other == this) return;
+  InternalSwap(other);
+}
+void Client2Server_HeartBeat_Req::InternalSwap(Client2Server_HeartBeat_Req* other) {
+  std::swap(type_, other->type_);
+  std::swap(timestamp_, other->timestamp_);
+  _internal_metadata_.Swap(&other->_internal_metadata_);
+  std::swap(_cached_size_, other->_cached_size_);
+}
+
+::google::protobuf::Metadata Client2Server_HeartBeat_Req::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = Client2Server_HeartBeat_Req_descriptor_;
+  metadata.reflection = Client2Server_HeartBeat_Req_reflection_;
+  return metadata;
+}
+
+#if PROTOBUF_INLINE_NOT_IN_HEADERS
+// Client2Server_HeartBeat_Req
+
+// optional .base.MessageType type = 1;
+void Client2Server_HeartBeat_Req::clear_type() {
+  type_ = 0;
+}
+ ::base::MessageType Client2Server_HeartBeat_Req::type() const {
+  // @@protoc_insertion_point(field_get:base.Client2Server_HeartBeat_Req.type)
+  return static_cast< ::base::MessageType >(type_);
+}
+ void Client2Server_HeartBeat_Req::set_type(::base::MessageType value) {
+  
+  type_ = value;
+  // @@protoc_insertion_point(field_set:base.Client2Server_HeartBeat_Req.type)
+}
+
+// optional int64 timestamp = 2;
+void Client2Server_HeartBeat_Req::clear_timestamp() {
+  timestamp_ = GOOGLE_LONGLONG(0);
+}
+ ::google::protobuf::int64 Client2Server_HeartBeat_Req::timestamp() const {
+  // @@protoc_insertion_point(field_get:base.Client2Server_HeartBeat_Req.timestamp)
+  return timestamp_;
+}
+ void Client2Server_HeartBeat_Req::set_timestamp(::google::protobuf::int64 value) {
+  
+  timestamp_ = value;
+  // @@protoc_insertion_point(field_set:base.Client2Server_HeartBeat_Req.timestamp)
+}
+
+#endif  // PROTOBUF_INLINE_NOT_IN_HEADERS
+
+// ===================================================================
+
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+const int Server2Client_HeartBeat_Res::kErrorFieldNumber;
+const int Server2Client_HeartBeat_Res::kTimestampFieldNumber;
+#endif  // !defined(_MSC_VER) || _MSC_VER >= 1900
+
+Server2Client_HeartBeat_Res::Server2Client_HeartBeat_Res()
+  : ::google::protobuf::Message(), _internal_metadata_(NULL) {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:base.Server2Client_HeartBeat_Res)
+}
+
+void Server2Client_HeartBeat_Res::InitAsDefaultInstance() {
+  _is_default_instance_ = true;
+}
+
+Server2Client_HeartBeat_Res::Server2Client_HeartBeat_Res(const Server2Client_HeartBeat_Res& from)
+  : ::google::protobuf::Message(),
+    _internal_metadata_(NULL) {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:base.Server2Client_HeartBeat_Res)
+}
+
+void Server2Client_HeartBeat_Res::SharedCtor() {
+    _is_default_instance_ = false;
+  _cached_size_ = 0;
+  error_ = 0;
+  timestamp_ = GOOGLE_LONGLONG(0);
+}
+
+Server2Client_HeartBeat_Res::~Server2Client_HeartBeat_Res() {
+  // @@protoc_insertion_point(destructor:base.Server2Client_HeartBeat_Res)
+  SharedDtor();
+}
+
+void Server2Client_HeartBeat_Res::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+void Server2Client_HeartBeat_Res::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ::google::protobuf::Descriptor* Server2Client_HeartBeat_Res::descriptor() {
+  protobuf_AssignDescriptorsOnce();
+  return Server2Client_HeartBeat_Res_descriptor_;
+}
+
+const Server2Client_HeartBeat_Res& Server2Client_HeartBeat_Res::default_instance() {
+  if (default_instance_ == NULL) protobuf_AddDesc_base_2eproto();
+  return *default_instance_;
+}
+
+Server2Client_HeartBeat_Res* Server2Client_HeartBeat_Res::default_instance_ = NULL;
+
+Server2Client_HeartBeat_Res* Server2Client_HeartBeat_Res::New(::google::protobuf::Arena* arena) const {
+  Server2Client_HeartBeat_Res* n = new Server2Client_HeartBeat_Res;
+  if (arena != NULL) {
+    arena->Own(n);
+  }
+  return n;
+}
+
+void Server2Client_HeartBeat_Res::Clear() {
+// @@protoc_insertion_point(message_clear_start:base.Server2Client_HeartBeat_Res)
+#if defined(__clang__)
+#define ZR_HELPER_(f) \
+  _Pragma("clang diagnostic push") \
+  _Pragma("clang diagnostic ignored \"-Winvalid-offsetof\"") \
+  __builtin_offsetof(Server2Client_HeartBeat_Res, f) \
+  _Pragma("clang diagnostic pop")
+#else
+#define ZR_HELPER_(f) reinterpret_cast<char*>(\
+  &reinterpret_cast<Server2Client_HeartBeat_Res*>(16)->f)
+#endif
+
+#define ZR_(first, last) do {\
+  ::memset(&first, 0,\
+           ZR_HELPER_(last) - ZR_HELPER_(first) + sizeof(last));\
+} while (0)
+
+  ZR_(timestamp_, error_);
+
+#undef ZR_HELPER_
+#undef ZR_
+
+}
+
+bool Server2Client_HeartBeat_Res::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!GOOGLE_PREDICT_TRUE(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:base.Server2Client_HeartBeat_Res)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional .ErrorType error = 1;
+      case 1: {
+        if (tag == 8) {
+          int value;
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   int, ::google::protobuf::internal::WireFormatLite::TYPE_ENUM>(
+                 input, &value)));
+          set_error(static_cast< ::ErrorType >(value));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_timestamp;
+        break;
+      }
+
+      // optional int64 timestamp = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_timestamp:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int64, ::google::protobuf::internal::WireFormatLite::TYPE_INT64>(
+                 input, &timestamp_)));
+
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormatLite::SkipField(input, tag));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:base.Server2Client_HeartBeat_Res)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:base.Server2Client_HeartBeat_Res)
+  return false;
+#undef DO_
+}
+
+void Server2Client_HeartBeat_Res::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:base.Server2Client_HeartBeat_Res)
+  // optional .ErrorType error = 1;
+  if (this->error() != 0) {
+    ::google::protobuf::internal::WireFormatLite::WriteEnum(
+      1, this->error(), output);
+  }
+
+  // optional int64 timestamp = 2;
+  if (this->timestamp() != 0) {
+    ::google::protobuf::internal::WireFormatLite::WriteInt64(2, this->timestamp(), output);
+  }
+
+  // @@protoc_insertion_point(serialize_end:base.Server2Client_HeartBeat_Res)
+}
+
+::google::protobuf::uint8* Server2Client_HeartBeat_Res::InternalSerializeWithCachedSizesToArray(
+    bool deterministic, ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:base.Server2Client_HeartBeat_Res)
+  // optional .ErrorType error = 1;
+  if (this->error() != 0) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteEnumToArray(
+      1, this->error(), target);
+  }
+
+  // optional int64 timestamp = 2;
+  if (this->timestamp() != 0) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt64ToArray(2, this->timestamp(), target);
+  }
+
+  // @@protoc_insertion_point(serialize_to_array_end:base.Server2Client_HeartBeat_Res)
+  return target;
+}
+
+int Server2Client_HeartBeat_Res::ByteSize() const {
+// @@protoc_insertion_point(message_byte_size_start:base.Server2Client_HeartBeat_Res)
+  int total_size = 0;
+
+  // optional .ErrorType error = 1;
+  if (this->error() != 0) {
+    total_size += 1 +
+      ::google::protobuf::internal::WireFormatLite::EnumSize(this->error());
+  }
+
+  // optional int64 timestamp = 2;
+  if (this->timestamp() != 0) {
+    total_size += 1 +
+      ::google::protobuf::internal::WireFormatLite::Int64Size(
+        this->timestamp());
+  }
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void Server2Client_HeartBeat_Res::MergeFrom(const ::google::protobuf::Message& from) {
+// @@protoc_insertion_point(generalized_merge_from_start:base.Server2Client_HeartBeat_Res)
+  if (GOOGLE_PREDICT_FALSE(&from == this)) {
+    ::google::protobuf::internal::MergeFromFail(__FILE__, __LINE__);
+  }
+  const Server2Client_HeartBeat_Res* source = 
+      ::google::protobuf::internal::DynamicCastToGenerated<const Server2Client_HeartBeat_Res>(
+          &from);
+  if (source == NULL) {
+  // @@protoc_insertion_point(generalized_merge_from_cast_fail:base.Server2Client_HeartBeat_Res)
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+  // @@protoc_insertion_point(generalized_merge_from_cast_success:base.Server2Client_HeartBeat_Res)
+    MergeFrom(*source);
+  }
+}
+
+void Server2Client_HeartBeat_Res::MergeFrom(const Server2Client_HeartBeat_Res& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:base.Server2Client_HeartBeat_Res)
+  if (GOOGLE_PREDICT_FALSE(&from == this)) {
+    ::google::protobuf::internal::MergeFromFail(__FILE__, __LINE__);
+  }
+  if (from.error() != 0) {
+    set_error(from.error());
+  }
+  if (from.timestamp() != 0) {
+    set_timestamp(from.timestamp());
+  }
+}
+
+void Server2Client_HeartBeat_Res::CopyFrom(const ::google::protobuf::Message& from) {
+// @@protoc_insertion_point(generalized_copy_from_start:base.Server2Client_HeartBeat_Res)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void Server2Client_HeartBeat_Res::CopyFrom(const Server2Client_HeartBeat_Res& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:base.Server2Client_HeartBeat_Res)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool Server2Client_HeartBeat_Res::IsInitialized() const {
+
+  return true;
+}
+
+void Server2Client_HeartBeat_Res::Swap(Server2Client_HeartBeat_Res* other) {
+  if (other == this) return;
+  InternalSwap(other);
+}
+void Server2Client_HeartBeat_Res::InternalSwap(Server2Client_HeartBeat_Res* other) {
+  std::swap(error_, other->error_);
+  std::swap(timestamp_, other->timestamp_);
+  _internal_metadata_.Swap(&other->_internal_metadata_);
+  std::swap(_cached_size_, other->_cached_size_);
+}
+
+::google::protobuf::Metadata Server2Client_HeartBeat_Res::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = Server2Client_HeartBeat_Res_descriptor_;
+  metadata.reflection = Server2Client_HeartBeat_Res_reflection_;
+  return metadata;
+}
+
+#if PROTOBUF_INLINE_NOT_IN_HEADERS
+// Server2Client_HeartBeat_Res
+
+// optional .ErrorType error = 1;
+void Server2Client_HeartBeat_Res::clear_error() {
+  error_ = 0;
+}
+ ::ErrorType Server2Client_HeartBeat_Res::error() const {
+  // @@protoc_insertion_point(field_get:base.Server2Client_HeartBeat_Res.error)
+  return static_cast< ::ErrorType >(error_);
+}
+ void Server2Client_HeartBeat_Res::set_error(::ErrorType value) {
+  
+  error_ = value;
+  // @@protoc_insertion_point(field_set:base.Server2Client_HeartBeat_Res.error)
+}
+
+// optional int64 timestamp = 2;
+void Server2Client_HeartBeat_Res::clear_timestamp() {
+  timestamp_ = GOOGLE_LONGLONG(0);
+}
+ ::google::protobuf::int64 Server2Client_HeartBeat_Res::timestamp() const {
+  // @@protoc_insertion_point(field_get:base.Server2Client_HeartBeat_Res.timestamp)
+  return timestamp_;
+}
+ void Server2Client_HeartBeat_Res::set_timestamp(::google::protobuf::int64 value) {
+  
+  timestamp_ = value;
+  // @@protoc_insertion_point(field_set:base.Server2Client_HeartBeat_Res.timestamp)
 }
 
 #endif  // PROTOBUF_INLINE_NOT_IN_HEADERS

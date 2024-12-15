@@ -18,9 +18,23 @@ Logger& Logger::getInstance()
     return instance;
 }
 
-void Logger::setLogLevel(LogLevel level) 
+void Logger::setLogLevel(const std::string& level) 
 {
-    currentLevel = level;
+    if (level == "DEBUG")
+        currentLevel = DEBUG;
+    else if (level == "INFO")
+        currentLevel = INFO;
+    else if (level == "WARN")
+        currentLevel = WARN;
+    else if (level == "ERROR")
+        currentLevel = ERROR;
+    else
+    {
+        currentLevel = INFO;
+        LOG_WARN("set log level:%s not found, current level:INFO", level.c_str());
+        return;
+    }
+    LOG_INFO("set log level:%s success", level.c_str());
 }
 
 std::string Logger::levelToString(LogLevel level)

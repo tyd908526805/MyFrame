@@ -19,8 +19,8 @@ class HandlerManager
 
         // 注册处理器
         template <typename TMessage>
-        void AddHandler(base::MessageType msgType, void (HandlerManager::*func)(websocketpp::connection_hdl, const TMessage&)) {
-            handlers[msgType] = [this, func, msgType](websocketpp::connection_hdl hdl, const std::string& payload) 
+        void AddHandler(base::MessageType msgType, void (HandlerManager::*func)(const std::string&, const TMessage&)) {
+            handlers[msgType] = [this, func, msgType](const std::string& sessionId, const std::string& payload) 
             {
                 TMessage msg;
                 if (!msg.ParseFromString(payload)) 
@@ -28,33 +28,30 @@ class HandlerManager
                     LOG_ERROR("Failed to parse message of type %d", static_cast<int>(msgType));
                     return;
                 }
-                (this->*func)(hdl, msg);
+                (this->*func)(sessionId, msg);
             };
         }
         
 
         // 初始化注册函数
-        void initHandle();
+        void initHandlers();
         // 处理消息
-        void handleMessage(websocketpp::connection_hdl hdl, const std::string& payload);
-
-        void setServerInstance(WebSocketServer* serverInstance);
+        void handleMessage(const std::string &sessionId, const std::string& payload);
 
         // 协议处理
-        void onCommonMessage(websocketpp::connection_hdl hdl, const base::Client2Server_CommonMessage_Req& msg);
-        void onPlayerLogin(websocketpp::connection_hdl hdl, const base::Client2Server_PlayerLogin_Req& msg);
-        void onGetRandWeaponInfo(websocketpp::connection_hdl hdl, const base::Client2Server_GetRandWeaponInfo_Req& msg);
-        void onSelectRandWeapon(websocketpp::connection_hdl hdl, const base::Client2Server_SelectRandWeapon_Req& msg);
-        void onGetPlayerInfo(websocketpp::connection_hdl hdl, const base::Client2Server_GetPlayerInfo_Req& msg);
-        void onGetSceneRewardInfo(websocketpp::connection_hdl hdl, const base::Client2Server_GetSceneRewardInfo_Req& msg);
+        void onCommonMessage(const std::string &sessionId, const base::Client2Server_CommonMessage_Req& msg);
+        void onPlayerLogin(const std::string &sessionId, const base::Client2Server_PlayerLogin_Req& msg);
+        void onHeartBeat(const std::string &sessionId, const base::Client2Server_HeartBeat_Req& msg);
+        void onGetRandWeaponInfo(const std::string &sessionId, const base::Client2Server_GetRandWeaponInfo_Req& msg);
+        void onSelectRandWeapon(const std::string &sessionId, const base::Client2Server_SelectRandWeapon_Req& msg);
+        void onGetPlayerInfo(const std::string &sessionId, const base::Client2Server_GetPlayerInfo_Req& msg);
+        void onGetSceneRewardInfo(const std::string &sessionId, const base::Client2Server_GetSceneRewardInfo_Req& msg);
 
     private:
         HandlerManager();
         ~HandlerManager();
 
-        std::unordered_map<base::MessageType, std::function<void(websocketpp::connection_hdl, const std::string&)>> handlers;
-        //服务器实例指针
-        WebSocketServer* pServer; 
+        std::unordered_map<base::MessageType, std::function<void(const std::string&, const std::string&)>> handlers;
 };
 
 #endif //_HANDLERMANAGER_H_

@@ -40,13 +40,35 @@ bool Config::getServerConfig(const std::string &fileName)
         {
             setConfigPath(value);
         }
+        else if (key == "log")
+        {
+            // 设置日志等级
+            Logger::getInstance().setLogLevel(value);
+        }
+        else if (key == "port")
+        {
+            setServerPort(std::stoi(value));
+        }
     }
 }
 
-void Config::setConfigPath(std::string &path)
+void Config::setServerPort(uint32_t port)
+{
+    if (port == 0)
+    {
+        LOG_WARN("Server port is 0");
+        return;
+    }
+    serverConfig.port = port;
+}
+
+void Config::setConfigPath(const std::string &path)
 {
     if (path.empty())
+    {
         LOG_WARN("Config Path is NULL");
+        return;
+    }
 
     configPath = path;
     return;

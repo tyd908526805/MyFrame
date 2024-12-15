@@ -1,19 +1,25 @@
-#include <chrono>
-#include <cstdlib>
-
 #include "WebSocketServer.h"
 #include "Log.h"
 #include "HandlerManager.h"
+#include <chrono>
+#include <cstdlib>
 
-#include "../proto/test.pb.h"
+#define HEARTBEAT_TIMEOUT 30
+
+WebSocketServer& WebSocketServer::getInstance()
+{
+    static WebSocketServer instance;
+    return instance;
+}
 
 WebSocketServer::WebSocketServer() : client_count(0)
 {
-    // 初始化 Protobuf 库
     GOOGLE_PROTOBUF_VERIFY_VERSION;
 
     // 初始化服务器
     ws_server.init_asio();
+    // 允许端口重绑
+    ws_server.set_reuse_addr(true);
 
     // 设置日志级别（根据需要调整）
     ws_server.clear_access_channels(websocketpp::log::alevel::all);
@@ -28,6 +34,15 @@ WebSocketServer::WebSocketServer() : client_count(0)
 WebSocketServer::~WebSocketServer()
 {
     google::protobuf::ShutdownProtobufLibrary();
+    try {
+        // 停止监听端口
+        ws_server.stop_listening();
+        // 停止 WebSocket 服务
+        ws_server.stop();
+        LOG_INFO("WebSocketServer stopped and cleaned up.");
+    } catch (const std::exception& e) {
+        LOG_ERROR("Exception during WebSocketServer destruction: %s", e.what());
+    }
 }
 
 // 运行服务器
@@ -45,50 +60,53 @@ void WebSocketServer::run(uint16_t port)
     ws_server.run();
 }
 
-void WebSocketServer::onOpen(websocketpp::connection_hdl hdl) 
+void WebSocketServer::onOpen(websocketpp::connection_hdl hdl)
 {
-    std::string client_id = generateID();
+    std::string sessionId = generateID();
 
     {
         std::lock_guard<std::mutex> lock(connections_mutex);
-        connections[hdl] = client_id;
+        connections[hdl] = sessionId;
     }
 
-    LOG_INFO("Client connected: %s", client_id.c_str());
+    updateSessionHeartBeat(sessionId);
 
+    LOG_INFO("Client connected: %s", sessionId.c_str());
 }
 
-void WebSocketServer::onClose(websocketpp::connection_hdl hdl) 
+void WebSocketServer::onClose(websocketpp::connection_hdl hdl)
 {
-    std::string client_id;
+    std::string sessionId;
 
     {
         std::lock_guard<std::mutex> lock(connections_mutex);
         auto it = connections.find(hdl);
-        if (it != connections.end()) 
+        if (it != connections.end())
         {
-            client_id = it->second;
+            sessionId = it->second;
             connections.erase(it);
         }
     }
 
-    LOG_INFO("Client disconnected: %s", client_id.c_str());
+    deleteSessionHeartBeat(sessionId);
+
+    LOG_INFO("Client disconnected: %s", sessionId.c_str());
 }
 
 // 消息处理函数
-void WebSocketServer::onMessage(websocketpp::connection_hdl hdl, server::message_ptr msg) 
+void WebSocketServer::onMessage(websocketpp::connection_hdl hdl, server::message_ptr msg)
 {
     // 确保是二进制消息
-    if (msg->get_opcode() != websocketpp::frame::opcode::binary) 
+    if (msg->get_opcode() != websocketpp::frame::opcode::binary)
     {
         LOG_ERROR("Received non-binary message. Ignored.");
         return;
     }
-    
-    const std::string clientId = getClientIdByHandle(hdl);
-    if (clientId.empty())
+
+    const std::string sessionId = getSessionIdByHandle(hdl);
+    if (sessionId.empty())
     {
-        LOG_ERROR("ClientId is NULL error!");
+        LOG_ERROR("sessionId is NULL!");
         return;
     }
 
@@ -107,41 +125,18 @@ void WebSocketServer::onMessage(websocketpp::connection_hdl hdl, server::message
     std::string serializedRequest;
     req.SerializeToString(&serializedRequest);
 
-    HandlerManager::getInstance().handleMessage(hdl, serializedRequest);
-
-    /*
-    // 处理请求并构建响应
-    test::ResponseMessage response;
-    response.set_result("Server received: " + request.data());
-
-    // 序列化响应消息
-    std::string response_data;
-    if (!response.SerializeToString(&response_data)) {
-        LOG_ERROR("Failed to serialize ResponseMessage.");
-        return;
-    }
-
-    if (!clientId.empty())
-    {
-        sendMessageToClient(clientId, response_data);
-    }
-    else
-    {
-    // 发送响应消息作为二进制数据
-    sendMessageByHandle(hdl, response_data);
-    }
-    */
+    HandlerManager::getInstance().handleMessage(sessionId, serializedRequest);
 }
 
-void WebSocketServer::sendMessageToClient(const std::string& client_id, const std::string& message) 
+void WebSocketServer::sendMessageToClient(const std::string& sessionId, const std::string& message)
 {
     websocketpp::connection_hdl target_hdl;
 
     {
         std::lock_guard<std::mutex> lock(connections_mutex);
-        for (const auto& pair : connections) 
+        for (const auto& pair : connections)
         {
-            if (pair.second == client_id) 
+            if (pair.second == sessionId)
             {
                 target_hdl = pair.first;
                 break;
@@ -149,39 +144,82 @@ void WebSocketServer::sendMessageToClient(const std::string& client_id, const st
         }
     }
 
-    if (target_hdl.lock()) 
-    { 
-        // 确保hdl仍然有效
-        // 构建Protobuf响应消息
-        base::Server2Client_CommonMessage_Res res;
-        res.set_result(message);
-
-        // 序列化响应
-        std::string response_data;
-        if (!res.SerializeToString(&response_data)) 
-        {
-            LOG_ERROR("Failed to serialize ResponseMessage for client %s.", client_id.c_str());
-            return;
-        }
-
-        // 发送消息
-        sendMessageByHandle(target_hdl, response_data);
-        LOG_INFO("Sent message to client %s: %s", client_id.c_str(), message.c_str());
-    } 
-    else 
+    if (target_hdl.lock())
     {
-        LOG_ERROR("Connection handle for client %s is no longer valid.", client_id.c_str());
+        sendMessageByHandle(target_hdl, message);
+    } 
+    else
+    {
+        LOG_ERROR("Connection handle for client %s is no longer valid.", sessionId.c_str());
+    }
+}
+
+void WebSocketServer::sendMessageByHandle(const websocketpp::connection_hdl hdl, const std::string& message) {
+    try {
+        ws_server.send(hdl, message, websocketpp::frame::opcode::binary);
+    } catch (const websocketpp::exception& ex) {
+        LOG_ERROR("send message error:%s", ex.what());
+    }
+}
+
+std::string WebSocketServer::getSessionIdByHandle(const websocketpp::connection_hdl hdl)
+{
+    std::lock_guard<std::mutex> lock(connections_mutex);
+    if (connections.find(hdl) != connections.end())
+        return connections[hdl];
+    else
+        return "";
+}
+
+void WebSocketServer::updateSessionHeartBeat(const std::string &sessionId)
+{
+    lastHeartbeat[sessionId] = std::chrono::duration_cast<std::chrono::seconds>(
+                             std::chrono::system_clock::now().time_since_epoch())
+                             .count();
+}
+
+void WebSocketServer::deleteSessionHeartBeat(const std::string &sessionId)
+{
+    std::lock_guard<std::mutex> lock(connections_mutex);
+    if (lastHeartbeat.find(sessionId) == lastHeartbeat.end())
+    {
+        LOG_WARN("clientid:%s delete heart beat warning", sessionId.c_str());
+        return;
+    }
+    else
+    {
+        lastHeartbeat.erase(sessionId);
+    }
+}
+
+void WebSocketServer::checkHeartbeat()
+{
+    int64_t now = std::chrono::duration_cast<std::chrono::seconds>(
+                      std::chrono::system_clock::now().time_since_epoch())
+                      .count();
+
+    std::lock_guard<std::mutex> lock(connections_mutex);
+    for (auto iter = lastHeartbeat.begin(); iter != lastHeartbeat.end();) {
+        if (now - iter->second > HEARTBEAT_TIMEOUT) 
+        {
+            LOG_WARN("Connection timeout: %s", iter->first.c_str());
+            // 移除超时的连接
+            removeHdlBySession(iter->first);
+            iter = lastHeartbeat.erase(iter);
+        }
+        else
+        {
+            ++iter;
+        }
     }
 }
 
 std::string WebSocketServer::generateID()
 {
-    // 获取当前时间戳（毫秒）
     auto now = std::chrono::system_clock::now();
     auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()).count();
 
     client_count += 1;
-
     srand(static_cast<unsigned int>(time(NULL)));
     int randomNum = rand() % 1000;
 
@@ -191,20 +229,13 @@ std::string WebSocketServer::generateID()
     return oss.str();
 }
 
-void WebSocketServer::sendMessageByHandle(const websocketpp::connection_hdl hdl, const std::string& message) 
+void WebSocketServer::removeHdlBySession(const std::string& sessionId)
 {
-    try {
-        ws_server.send(hdl, message, websocketpp::frame::opcode::binary);
-        LOG_INFO("send client:%s message success", connections[hdl]);
-    } catch (const websocketpp::exception& ex) {
-        LOG_ERROR("send message error:%s", ex.what());
+    for (auto iter = connections.begin(); iter != connections.end(); ++iter)
+    {
+        if (iter->second != sessionId)
+            continue;
+        connections.erase(iter);
+        break;
     }
-}
-
-std::string WebSocketServer::getClientIdByHandle(const websocketpp::connection_hdl hdl) 
-{
-    if (connections.find(hdl) != connections.end())
-        return connections[hdl];
-    else
-        return "";
 }

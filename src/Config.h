@@ -31,6 +31,11 @@
                 } \
             } while(0)
 
+struct ServerConfig
+{
+    uint32_t port;
+};
+
 //装备配置
 struct EquipConfig
 {
@@ -44,9 +49,8 @@ class Config
         static Config& getInstance();
 
         bool getServerConfig(const std::string &fileName);
-        void setConfigPath(std::string &path);
         void loadAllConfig();
-        void loadEquipConfig(const std::vector<std::vector<std::string>> &data);
+        uint32_t getServerPort() { return serverConfig.port; }
 
     private:
         Config();
@@ -54,6 +58,12 @@ class Config
         Config(const Config&) = delete;
         Config& operator=(const Config&) = delete;
 
+        void setServerPort(uint32_t port);
+        void setConfigPath(const std::string &path);
+        void loadEquipConfig(const std::vector<std::vector<std::string>> &data);
+
+        //服务器配置
+        ServerConfig serverConfig;
         //配置表路径
         std::string configPath;
         //全局加载表

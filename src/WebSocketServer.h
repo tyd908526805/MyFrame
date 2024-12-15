@@ -9,6 +9,7 @@
 #include <thread>
 #include <memory>
 #include <map>
+#include <mutex>
 
 // 使用 websocketpp 的命名空间
 typedef websocketpp::server<websocketpp::config::asio> server;
@@ -25,23 +26,34 @@ struct connection_hdl_compare
 // 服务器类
 class WebSocketServer {
     public:
-        WebSocketServer();
-        ~WebSocketServer();
+        // 获取单例实例
+        static WebSocketServer& getInstance();
+
+        // 删除复制构造和赋值操作符
+        WebSocketServer(const WebSocketServer&) = delete;
+        WebSocketServer& operator=(const WebSocketServer&) = delete;
 
         // 运行服务器
         void run(uint16_t port);
-
         //向特定客户端发送消息
-        void sendMessageToClient(const std::string& client_id, const std::string& message);
-
+        void sendMessageToClient(const std::string& sessionId, const std::string& message);
+        
         void sendMessageByHandle(const websocketpp::connection_hdl hdl, const std::string& message);
 
-        std::string getClientIdByHandle(const websocketpp::connection_hdl hdl);
+        std::string getSessionIdByHandle(const websocketpp::connection_hdl hdl);
+
+        void updateSessionHeartBeat(const std::string& sessionId);
+
+        void deleteSessionHeartBeat(const std::string& sessionId);
+
+        void checkHeartbeat();
 
     private:
+        WebSocketServer();
+        ~WebSocketServer();
+
         // 连接打开处理函数
         void onOpen(websocketpp::connection_hdl hdl);
-
         // 消息处理函数
         void onMessage(websocketpp::connection_hdl hdl, server::message_ptr msg);
 
@@ -50,14 +62,17 @@ class WebSocketServer {
 
         std::string generateID();
 
+        void removeHdlBySession(const std::string& sessionId);
+
         server ws_server;
-        // 存储连接句柄和客户端ID的映射
         std::map<websocketpp::connection_hdl, std::string, connection_hdl_compare> connections;
+        //客户端链接心跳管理器
+        std::map<std::string, int64_t> lastHeartbeat;
 
         std::mutex connections_mutex;
 
+        //客户端链接数
         uint32_t client_count;
-
 };
 
 #endif //_WEBSOCKETSERVER_H_

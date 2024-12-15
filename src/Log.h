@@ -27,7 +27,7 @@ class Logger
         static Logger& getInstance();
 
         //设置日志等级
-        void setLogLevel(LogLevel level);
+        void setLogLevel(const std::string& level);
 
         //获取日志等级字符串
         std::string levelToString(LogLevel level);
