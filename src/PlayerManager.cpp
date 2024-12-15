@@ -44,9 +44,11 @@ bool PlayerManager::removePlayer(const std::string& charid)
     if (iter != players.end())
     {
         players.erase(iter);
+        return true;
     }
     else
     {
         LOG_ERROR("Player with ID %s not found.", charid.c_str());
+        return false;
     }
 }

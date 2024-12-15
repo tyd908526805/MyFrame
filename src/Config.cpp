@@ -50,6 +50,7 @@ bool Config::getServerConfig(const std::string &fileName)
             setServerPort(std::stoi(value));
         }
     }
+    return true;
 }
 
 void Config::setServerPort(uint32_t port)

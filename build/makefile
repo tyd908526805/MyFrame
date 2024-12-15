@@ -12,7 +12,7 @@ OBJS = $(patsubst %.cpp,%.o,$(notdir $(SRCS)))
 OBJS := $(patsubst %.pb.cc,%.o,$(OBJS))
 
 # 目标可执行文件
-TARGET = assassin
+TARGET = server 
 
 # ANSI 颜色代码
 RESET = \033[0m
