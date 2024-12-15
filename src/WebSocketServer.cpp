@@ -120,7 +120,7 @@ void WebSocketServer::onMessage(websocketpp::connection_hdl hdl, server::message
         return;
     }
 
-    LOG_INFO("Received data from client: %s", req.data().c_str());
+    LOG_INFO("Received data:%s from client:%s", req.data().c_str(), sessionId.c_str());
 
     std::string serializedRequest;
     req.SerializeToString(&serializedRequest);

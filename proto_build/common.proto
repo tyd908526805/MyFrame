@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+//错误类型枚举
+enum ErrorType 
+{
+    //100以内的为系统级别的错误
+    COMMON_SUCCESS = 0;             //成功情况下默认返回
+    ERROR_SYSTEM = 1;               //系统错误
+    //大于100的为功能级别的错误
+    ERROR_CHARID_NULL = 100;        //玩家唯一ID为空
+    ERROR_CHARID_NOT_FOUND = 101;   //玩家唯一ID不存在
+    ERROR_LOGIN_FAIL = 102;         //玩家登录失败
+    ERROR_SELECT_WEAPON = 103;      //选择的武器不存在
+    ERROR_COIN_NOT_ENOUGH = 104;    //货币不足
+}
+
+//奖励类型枚举
+enum RewardType 
+{
+    REWARD_NONE = 0;                //无奖励
+    REWARD_COIN = 1;                //货币奖励
+    REWARD_ITEM = 2;                //道具奖励
+}
+
+//角色信息
+message PlayerInfo
+{
+    uint32 exp          = 1; //经验
+    uint32 coin         = 2; //货币
+    uint32 power        = 3; //体力
+}
+
+//武器信息
+message WeaponInfo
+{
+    uint32 id           = 1; //武器id
+}
+
+//随机盒中武器信息
+message RandBoxWeaponInfo
+{
+    WeaponInfo weapon   = 1; //武器信息
+    uint32 ad           = 2; //是否为广告武器(非广告武器:0 广告武器:1)
+    uint32 price        = 3; //武器价格(广告武器价格:0)
+}
+
+//奖励信息
+message RewardInfo
+{
+    RewardType type     = 1; //奖励类型
+    uint32 item_id      = 2; //道具id
+    uint32 num          = 3; //道具数量
+}

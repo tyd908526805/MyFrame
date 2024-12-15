@@ -1,0 +1,130 @@
+syntax = "proto3";
+
+package base;
+
+import "common.proto";
+
+//消息类型枚举
+enum MessageType 
+{
+    //基础协议小于等于1000
+    NONE = 0; //空消息
+    CLIENT2SERVER_COMMONMESSAGE_REQ = 1; //请求-通用消息
+    SERVER2CLIENT_COMMONMESSAGE_RES = 2; //应答-通用消息
+    CLIENT2SERVER_PLAYERLOGIN_REQ = 3; //请求-玩家登录
+    SERVER2CLIENT_PLAYERLOGIN_RES = 4; //应答-玩家登录
+    CLIENT2SERVER_HEARTBEAT_REQ = 5; //请求-心跳消息
+    SERVER2CLIENT_HEARTBEAT_RES = 6; //应答-心跳消息
+    //功能协议大于1000
+    CLIENT2SERVER_GETRANDWEAPONINFO_REQ = 1001; //请求-随机盒中的武器信息
+    SERVER2CLIENT_GETRANDWEAPONINFO_RES = 1002; //应答-随机盒中的武器信息
+    CLIENT2SERVER_SELECTRANDWEAPON_REQ = 1003; //请求-选择随机盒中的武器
+    SERVER2CLIENT_SELECTRANDWEAPON_RES = 1004; //应答-选择随机盒中的武器
+    SERVER2CLIENT_UPDATEPLAYINFO_NTF = 1005; //推送-更新角色信息
+    CLIENT2SERVER_GETPLAYERINFO_REQ = 1006; //请求-获取玩家信息
+    SERVER2CLIENT_GETPLAYERINFO_RES = 1007; //应答-获取玩家信息
+    CLIENT2SERVER_GETSCENEREWARDINFO_REQ = 1008; //请求-获取关卡奖励信息
+    SERVER2CLIENT_GETSCENEREWARDINFO_RES = 1009; //应答-获取关卡奖励信息
+}
+
+//请求-通用消息
+message Client2Server_CommonMessage_Req
+{
+    MessageType type    = 1; //消息类型
+    string data         = 2; //数据
+}
+
+//应答-通用消息
+message Server2Client_CommonMessage_Res
+{
+    ErrorType error     = 1; //错误信息
+    string result       = 2; //结果数据
+}
+
+//请求-玩家登录
+message Client2Server_PlayerLogin_Req
+{
+    MessageType type    = 1; //消息类型
+    string charid       = 2; //玩家唯一ID
+}
+
+//应答-玩家登录
+message Server2Client_PlayerLogin_Res
+{
+    ErrorType error     = 1; //错误信息
+    string charid       = 2; //玩家唯一ID
+    PlayerInfo info     = 3; //玩家角色信息
+}
+
+//请求-心跳消息
+message Client2Server_HeartBeat_Req
+{
+    MessageType type    = 1; //消息类型
+    int64 timestamp     = 2; //当前时间戳
+}
+
+//应答-心跳消息
+message Server2Client_HeartBeat_Res
+{
+    ErrorType error     = 1; //错误信息
+    int64 timestamp     = 2; //返回客户端发送的时间戳
+}
+
+//请求-随机盒中的武器信息
+message Client2Server_GetRandWeaponInfo_Req
+{
+    MessageType type    = 1;  //消息类型
+}
+
+//应答-随机盒中的武器信息
+message Server2Client_GetRandWeaponInfo_Res
+{
+    ErrorType error     = 1; //错误信息
+    repeated RandBoxWeaponInfo weapons = 2; //武器信息
+}
+
+//请求-选择随机盒中的武器
+message Client2Server_SelectRandWeapon_Req
+{
+    MessageType type    = 1; //消息类型
+    uint32 weapon_id    = 2; //选择的武器id  
+}
+
+//应答-选择随机盒中的武器
+message Server2Client_SelectRandWeapon_Res
+{
+    ErrorType error     = 1; //错误信息
+}
+
+//推送-更新角色信息
+message Server2Client_UpdatePlayInfo_Ntf
+{
+    PlayerInfo  player  = 1; //玩家信息
+}
+
+//请求-获取玩家信息
+message Client2Server_GetPlayerInfo_Req
+{
+    MessageType type    = 1; //消息类型
+}
+
+//应答-获取玩家信息
+message Server2Client_GetPlayerInfo_Res
+{
+    ErrorType error     = 1; //错误信息
+    PlayerInfo  player  = 2; //玩家信息
+}
+
+//请求-获取关卡奖励信息
+message Client2Server_GetSceneRewardInfo_Req
+{
+    MessageType type    = 1; //消息类型
+    uint32 scene_id     = 2; //关卡id
+}
+
+//应答-获取关卡奖励信息
+message Server2Client_GetSceneRewardInfo_Res
+{
+    ErrorType error     = 1; //错误信息
+    repeated RewardInfo rewards = 2; //奖励信息
+}
