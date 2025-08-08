@@ -28,7 +28,10 @@ bool Config::getServerConfig(const std::string &fileName)
     std::string line;
     while (std::getline(file, line)) 
     {
-        int pos = line.find("=");
+        //跳过注释 
+        if (line[0] == '#')
+            continue;
+        uint32_t pos = line.find("=");
         //未找到 "=" 跳过该行配置
         if (pos == std::string::npos)
             continue;
@@ -47,6 +50,10 @@ bool Config::getServerConfig(const std::string &fileName)
         else if (key == "lobbyserver")
         {
             addLobbyServer(value);
+        }
+        else
+        {
+            LOG_WARN("unknown key=%s", key.c_str());
         }
     }
     return true;

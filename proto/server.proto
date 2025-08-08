@@ -5,7 +5,7 @@ package server;
 import "common.proto";
 
 //请求-通用消息
-message Gateway2Lobby_CommonMessage_Req
+message Server2Server_CommonMessage_Req
 {
     string session_id   = 1; //客户端的会话id
     MessageType type    = 2; //消息类型
@@ -13,10 +13,34 @@ message Gateway2Lobby_CommonMessage_Req
 }
 
 //应答-通用消息
-message Lobby2Gateway_CommonMessage_Res
+message Server2Server_CommonMessage_Res
 {
     ErrorType error     = 1; //错误信息
     string session_id   = 2; //客户端的会话id
     MessageType type    = 3; //消息类型
     bytes data          = 4; //协议二进制数据
+}
+
+//请求-心跳消息
+message Server2Server_HeartBeat_Req
+{
+    int64 timestamp     = 1; //当前时间戳
+}
+
+//应答-心跳消息
+message Server2Server_HeartBeat_Res
+{
+    int64 timestamp     = 1; //返回发送的时间戳
+}
+
+//请求-玩家下线
+message Server2Server_PlayerOffline_Req
+{
+    string code         = 1;
+}
+
+//应答-玩家下线
+message Server2Server_PlayerOffline_Res
+{
+    string code         = 1;
 }

@@ -63,7 +63,7 @@ void HandlerManager::handleMessage(const std::string &sessionId, const std::stri
 
 void HandlerManager::onHeartBeat(const std::string &sessionId, const server::Server2Server_HeartBeat_Req& msg)
 {
-    LOG_INFO("onHeartBeat");
+    LOG_DEBUG("onHeartBeat");
     server::Server2Server_HeartBeat_Res res;
     res.set_timestamp(msg.timestamp());
 

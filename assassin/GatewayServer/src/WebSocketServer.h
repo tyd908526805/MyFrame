@@ -3,6 +3,7 @@
 
 #include <websocketpp/config/asio_no_tls.hpp>
 #include <websocketpp/server.hpp>
+#include <hiredis/hiredis.h>
 
 #include <string>
 #include <memory>
@@ -27,6 +28,7 @@ struct connection_hdl_compare
 
 struct ClientSessionInfo
 {
+    std::string code;
     //客户端心跳
     int64_t heartBeat;
     //客户端链接到的LobbyServer
@@ -81,6 +83,12 @@ class WebSocketServer
 
         void updateLobbyHeartBeat(const std::string &address);
 
+        void onPlayerLogin(const websocketpp::connection_hdl hdl, const std::string& clientData);
+        void onHeartBeat(const websocketpp::connection_hdl hdl, const std::string& clientData);
+        void addPlayerSession(const std::string& code, const std::string& sessionId);
+        const std::string getPlayerSession(const std::string& code);
+        void removePlayerSession(const std::string& code);
+
         WebServer ws_server;
 
         //客户端链接数
@@ -94,6 +102,9 @@ class WebSocketServer
         std::map<std::string, LobbyInfo> lobbyConnections;
         //每个sessionId对应的信息
         std::map<std::string, ClientSessionInfo> sessionInfos;
+
+        //Redis连接
+        redisContext* redis_ctx;
 };
 
 #endif //_WEBSOCKETSERVER_H_

@@ -18,6 +18,12 @@ WebSocketServer::WebSocketServer()
 {
     GOOGLE_PROTOBUF_VERIFY_VERSION;
 
+    redis_ctx = redisConnect("127.0.0.1", 6379);
+    if (redis_ctx == nullptr || redis_ctx->err)
+    {
+        LOG_ERROR("redis connect fail address:127.0.0.1:6379");
+    }
+
     // 初始化服务器
     ws_server.init_asio();
     // 允许端口重绑
@@ -37,6 +43,13 @@ WebSocketServer::~WebSocketServer()
 {
     //TBD 待修改是否改用close
     google::protobuf::ShutdownProtobufLibrary();
+    // 释放 Redis 连接
+    if (redis_ctx)
+    {
+        redisFree(redis_ctx);
+        redis_ctx = nullptr;
+    }
+    
     try {
         // 停止监听端口
         ws_server.stop_listening();
@@ -143,29 +156,11 @@ void WebSocketServer::onMessage(websocketpp::connection_hdl hdl, WebServer::mess
 
     if (msgType == CLIENT2SERVER_PLAYERLOGIN_REQ)
     {
-        //登录
-        std::string sessionId = generateID();
-        connections[hdl] = sessionId;
-
-        updateSessionHeartBeat(sessionId);
-
-        std::shared_ptr<LobbyConnection> lobbyConnection = nullptr;
-        for (auto iter = lobbyConnections.begin(); iter != lobbyConnections.end(); ++iter)
-        {
-            if (!iter->second.connection)
-                continue;
-            iter->second.sessions.insert(sessionId);
-            lobbyConnection = iter->second.connection;
-            break;
-        }
-
-        if (lobbyConnection)
-            sessionInfos[sessionId].connection = lobbyConnection;
-        else
-        {
-            LOG_ERROR("sessionId: %s get connection fail", sessionId.c_str());
-        }
-
+        onPlayerLogin(hdl, req.data());
+    }
+    else if (msgType == CLIENT2SERVER_HEARTBEAT_REQ)
+    {
+        onHeartBeat(hdl, req.data());
     }
     else
     {
@@ -247,6 +242,8 @@ void WebSocketServer::deleteSessionHeartBeat(const std::string &sessionId)
     }
     else
     {
+        std::string code = sessionInfos[sessionId].code;
+        removePlayerSession(code);
         sessionInfos.erase(sessionId);
     }   
 }   
@@ -365,6 +362,7 @@ void WebSocketServer::checkSessionHeartbeat()
             LOG_WARN("Connection timeout: %s", iter->first.c_str());
             // 移除超时的连接
             removeHdlBySession(iter->first);
+            removePlayerSession(iter->second.code);
             iter = sessionInfos.erase(iter);
         }   
         else
@@ -464,5 +462,168 @@ void WebSocketServer::updateLobbyHeartBeat(const std::string &address)
         iter->second.heartBeat = std::chrono::duration_cast<std::chrono::seconds>(
                 std::chrono::system_clock::now().time_since_epoch())
             .count();
+    }
+}
+
+void WebSocketServer::onPlayerLogin(const websocketpp::connection_hdl hdl, const std::string& clientData)
+{
+    client::Client2Server_PlayerLogin_Req clientReq;
+    if (!clientReq.ParseFromString(clientData))
+    {
+        LOG_ERROR("Failed to parse Client2Server_PlayerLogin_Req");
+        return;
+    }
+
+    std::string sessionId = getPlayerSession(clientReq.code());
+    if (!sessionId.empty())
+    {
+        LOG_WARN("Player online code:%s sessionId:%s", clientReq.code().c_str(), sessionId.c_str());
+        return;
+    }
+
+    sessionId = generateID();
+
+    //登录
+    connections[hdl] = sessionId;
+
+    LOG_DEBUG("receive Player Login request code:%s sessionId:%s", clientReq.code().c_str(), sessionId.c_str());
+
+    updateSessionHeartBeat(sessionId);
+
+    std::shared_ptr<LobbyConnection> lobbyConnection = nullptr;
+    for (auto iter = lobbyConnections.begin(); iter != lobbyConnections.end(); ++iter)
+    {
+        if (!iter->second.connection)
+            continue;
+        iter->second.sessions.insert(sessionId);
+        lobbyConnection = iter->second.connection;
+        break;
+    }
+
+    client::Server2Client_CommonMessage_Res clientRes;
+    clientRes.set_type(SERVER2CLIENT_PLAYERLOGIN_RES);
+    if (lobbyConnection)
+    {
+        clientRes.set_error(COMMON_SUCCESS);
+        sessionInfos[sessionId].connection = lobbyConnection;
+
+        client::Server2Client_PlayerLogin_Res res;
+        res.set_session_id(sessionId);
+
+        std::string data;
+        res.SerializeToString(&data);
+
+        clientRes.set_data(data);
+
+        addPlayerSession(clientReq.code(), sessionId);
+
+        sessionInfos[sessionId].code = clientReq.code();
+
+        LOG_INFO("Player Login success code:%s sessionId:%s", clientReq.code().c_str(), sessionId.c_str());
+    }
+    else
+    {
+        clientRes.set_error(ERROR_SYSTEM);
+        LOG_ERROR("sessionId: %s get connection fail", sessionId.c_str());
+    }
+    std::string message;
+    clientRes.SerializeToString(&message);
+    sendMessageToClient(sessionId, message);
+}
+
+void WebSocketServer::onHeartBeat(const websocketpp::connection_hdl hdl, const std::string& clientData)
+{
+    client::Client2Server_HeartBeat_Req clientReq;
+    if (!clientReq.ParseFromString(clientData))
+    {
+        LOG_ERROR("Failed to parse Client2Server_HeartBeat_Req");
+        return;
+    }
+    std::string sessionId = getSessionIdByHandle(hdl);
+    if (!sessionId.empty())
+    {
+        updateSessionHeartBeat(sessionId);
+
+        client::Server2Client_HeartBeat_Res res;
+        res.set_timestamp(clientReq.timestamp());
+
+        std::string data;
+        res.SerializeToString(&data);
+
+        client::Server2Client_CommonMessage_Res clientRes;
+        clientRes.set_error(COMMON_SUCCESS);
+        clientRes.set_type(SERVER2CLIENT_HEARTBEAT_RES);
+        clientRes.set_data(data);
+        std::string message;
+        clientRes.SerializeToString(&message);
+
+        LOG_DEBUG("Receive client session:%s heartbeat:%d", sessionId.c_str(), clientReq.timestamp());
+
+        sendMessageToClient(sessionId, message);
+    }
+}
+
+void WebSocketServer::addPlayerSession(const std::string& code, const std::string& sessionId)
+{
+    if (redis_ctx == nullptr)
+    {
+        LOG_ERROR("ADD player fail redis is NULL");
+        return;
+    }
+
+    std::string command = "HSET PLAYER:" + code + " SESSIONID " + sessionId;
+    redisReply* reply = (redisReply*)redisCommand(redis_ctx, command.c_str());
+    if (reply == nullptr)
+    {
+        LOG_ERROR("Add player fail code:%s sessionId:%s", code.c_str(), sessionId.c_str());
+        return;
+    }
+    else
+    {
+        LOG_INFO("Add player success code:%s sessionId:%s", code.c_str(), sessionId.c_str());
+    }
+}
+const std::string WebSocketServer::getPlayerSession(const std::string& code)
+{
+    std::string sessionId;
+    if (redis_ctx == nullptr)
+    {
+        LOG_ERROR("GET player fail redis is NULL");
+        return sessionId;
+    }
+
+    std::string command = "HGET PLAYER:" + code + " SESSIONID";
+    redisReply* reply = (redisReply*)redisCommand(redis_ctx, command.c_str());
+    if (reply == nullptr)
+    {
+        LOG_ERROR("Get player fail code:%s", code.c_str());
+        return sessionId;
+    }
+
+    if (reply->type != REDIS_REPLY_STRING)
+        return sessionId;
+
+    if (reply->str == nullptr)
+        return sessionId;
+
+    sessionId = std::string(reply->str, reply->len);
+    return sessionId;
+}
+void WebSocketServer::removePlayerSession(const std::string& code)
+{
+    if (redis_ctx == nullptr)
+    {
+        LOG_ERROR("DEL player fail redis is NULL");
+        return;
+    }
+    std::string command = "DEL PLAYER:" + code;
+    redisReply* reply = (redisReply*)redisCommand(redis_ctx, command.c_str());
+    if (reply == nullptr)
+    {
+        LOG_ERROR("DEL player fail code:%s", code.c_str());
+    }
+    else
+    {
+        LOG_INFO("DEL player success code:%s", code.c_str());
     }
 }

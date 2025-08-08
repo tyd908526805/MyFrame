@@ -1,5 +1,7 @@
 #include <cstdarg>
 #include <string>
+#include <thread>
+#include <sstream>
 
 #include "Common.h"
 #include "Log.h"
@@ -46,7 +48,6 @@ std::string Logger::levelToString(LogLevel level)
 
 void Logger::log(LogLevel level, const char* format, ...)
 {
-    //日志等级小于当前设置等级不打印
     if (level < currentLevel)
         return;
 
@@ -62,8 +63,13 @@ void Logger::log(LogLevel level, const char* format, ...)
 
     // 获取当前时间等信息
     std::string logMessage = GetCurrentTime() + "[" + levelToString(level) + "] " + message + "\n";
-
+    
     std::lock_guard<std::mutex> lock(logMutex);
-
+    
+    // 添加线程ID
+    std::ostringstream oss;
+    oss << "[Thread " << std::this_thread::get_id() << "] ";
+    logMessage = oss.str() + logMessage;
+    
     printf("%s", logMessage.c_str());
 }

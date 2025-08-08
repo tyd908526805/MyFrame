@@ -1,7 +1,7 @@
 # 编译器和编译选项
 CXX = g++
-CXXFLAGS = -g -std=c++17 -I../websocketpp -I/usr/include/event
-LDFLAGS = -levent -lprotobuf -lboost_system -lboost_thread -lpthread -lssl -lcrypto
+CXXFLAGS = -g -std=c++17 -I../../websocketpp -I/usr/include/event -I../../lib -Wall
+LDFLAGS = -L../../lib -Wl,-rpath,../../lib -levent -lprotobuf -lboost_system -lboost_thread -pthread -lssl -lcrypto -lhiredis
 
 # 源文件和目标文件
 SRC_DIR = ../src
@@ -21,6 +21,7 @@ YELLOW = \033[1;33m
 CYAN = \033[1;36m
 BLUE = \033[1;34m
 MAGENTA = \033[1;35m
+RED = \033[1;31m
 
 # 计算总任务数
 TOTAL_TASKS := $(words $(OBJS))

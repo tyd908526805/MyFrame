@@ -1,11 +1,14 @@
 #include <time.h>
 
-std::string GetCurrentTime()
+inline std::string GetCurrentTime()
 {
     time_t nowTime = time(NULL);
-    tm* pTm = localtime(&nowTime);
+    struct tm localTm;
+    // 使用 localtime_r以确保线程安全
+    localtime_r(&nowTime, &localTm);
     char buffer[20];
-    sprintf(buffer, "%04d-%02d-%02d %02d:%02d:%02d", pTm->tm_year + 1900, pTm->tm_mon, pTm->tm_mday, 
-            pTm->tm_hour, pTm->tm_min, pTm->tm_sec);
-    return buffer;
+    snprintf(buffer, sizeof(buffer), "%04d-%02d-%02d %02d:%02d:%02d",
+            localTm.tm_year + 1900, localTm.tm_mon + 1, localTm.tm_mday,
+            localTm.tm_hour, localTm.tm_min, localTm.tm_sec);
+    return std::string(buffer);
 }

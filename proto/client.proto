@@ -41,7 +41,7 @@ message Client2Server_HeartBeat_Req
 //应答-心跳消息
 message Server2Client_HeartBeat_Res
 {
-    int64 timestamp     = 2; //返回客户端发送的时间戳
+    int64 timestamp     = 1; //返回客户端发送的时间戳
 }
 
 //请求-随机盒中的武器信息
@@ -93,4 +93,9 @@ message Client2Server_GetSceneRewardInfo_Req
 message Server2Client_GetSceneRewardInfo_Res
 {
     repeated RewardInfo rewards = 2; //奖励信息
+}
+
+//推送-玩家下线
+message Client2Server_PlayerOffline_Ntf
+{
 }

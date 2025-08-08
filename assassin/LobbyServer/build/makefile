@@ -1,6 +1,6 @@
 # 编译器和编译选项
 CXX = g++
-CXXFLAGS = -g -std=c++17 -I../websocketpp -I/usr/include/event
+CXXFLAGS = -g -std=c++17 -I../../websocketpp -I/usr/include/event
 LDFLAGS = -levent -lprotobuf -lboost_system -lboost_thread -lpthread
 
 # 源文件和目标文件
