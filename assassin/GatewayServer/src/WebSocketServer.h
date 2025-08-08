@@ -89,6 +89,8 @@ class WebSocketServer
         const std::string getPlayerSession(const std::string& code);
         void removePlayerSession(const std::string& code);
 
+        void onPlayerOffline(const std::string& sessionId, const std::string& msg);
+
         WebServer ws_server;
 
         //客户端链接数

@@ -43,6 +43,7 @@ class Client2Server_GetRandWeaponInfo_Req;
 class Client2Server_GetSceneRewardInfo_Req;
 class Client2Server_HeartBeat_Req;
 class Client2Server_PlayerLogin_Req;
+class Client2Server_PlayerOffline_Ntf;
 class Client2Server_SelectRandWeapon_Req;
 class Server2Client_CommonMessage_Res;
 class Server2Client_GetPlayerInfo_Res;
@@ -578,9 +579,9 @@ class Server2Client_HeartBeat_Res : public ::google::protobuf::Message /* @@prot
 
   // accessors -------------------------------------------------------
 
-  // optional int64 timestamp = 2;
+  // optional int64 timestamp = 1;
   void clear_timestamp();
-  static const int kTimestampFieldNumber = 2;
+  static const int kTimestampFieldNumber = 1;
   ::google::protobuf::int64 timestamp() const;
   void set_timestamp(::google::protobuf::int64 value);
 
@@ -1333,6 +1334,81 @@ class Server2Client_GetSceneRewardInfo_Res : public ::google::protobuf::Message 
   void InitAsDefaultInstance();
   static Server2Client_GetSceneRewardInfo_Res* default_instance_;
 };
+// -------------------------------------------------------------------
+
+class Client2Server_PlayerOffline_Ntf : public ::google::protobuf::Message /* @@protoc_insertion_point(class_definition:client.Client2Server_PlayerOffline_Ntf) */ {
+ public:
+  Client2Server_PlayerOffline_Ntf();
+  virtual ~Client2Server_PlayerOffline_Ntf();
+
+  Client2Server_PlayerOffline_Ntf(const Client2Server_PlayerOffline_Ntf& from);
+
+  inline Client2Server_PlayerOffline_Ntf& operator=(const Client2Server_PlayerOffline_Ntf& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const Client2Server_PlayerOffline_Ntf& default_instance();
+
+  void Swap(Client2Server_PlayerOffline_Ntf* other);
+
+  // implements Message ----------------------------------------------
+
+  inline Client2Server_PlayerOffline_Ntf* New() const { return New(NULL); }
+
+  Client2Server_PlayerOffline_Ntf* New(::google::protobuf::Arena* arena) const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const Client2Server_PlayerOffline_Ntf& from);
+  void MergeFrom(const Client2Server_PlayerOffline_Ntf& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* InternalSerializeWithCachedSizesToArray(
+      bool deterministic, ::google::protobuf::uint8* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const {
+    return InternalSerializeWithCachedSizesToArray(false, output);
+  }
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  void InternalSwap(Client2Server_PlayerOffline_Ntf* other);
+  private:
+  inline ::google::protobuf::Arena* GetArenaNoVirtual() const {
+    return _internal_metadata_.arena();
+  }
+  inline void* MaybeArenaPtr() const {
+    return _internal_metadata_.raw_arena_ptr();
+  }
+  public:
+
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // @@protoc_insertion_point(class_scope:client.Client2Server_PlayerOffline_Ntf)
+ private:
+
+  ::google::protobuf::internal::InternalMetadataWithArena _internal_metadata_;
+  bool _is_default_instance_;
+  mutable int _cached_size_;
+  friend void  protobuf_AddDesc_client_2eproto();
+  friend void protobuf_AssignDesc_client_2eproto();
+  friend void protobuf_ShutdownFile_client_2eproto();
+
+  void InitAsDefaultInstance();
+  static Client2Server_PlayerOffline_Ntf* default_instance_;
+};
 // ===================================================================
 
 
@@ -1637,7 +1713,7 @@ inline void Client2Server_HeartBeat_Req::set_timestamp(::google::protobuf::int64
 
 // Server2Client_HeartBeat_Res
 
-// optional int64 timestamp = 2;
+// optional int64 timestamp = 1;
 inline void Server2Client_HeartBeat_Res::clear_timestamp() {
   timestamp_ = GOOGLE_LONGLONG(0);
 }
@@ -1851,7 +1927,13 @@ Server2Client_GetSceneRewardInfo_Res::rewards() const {
   return rewards_;
 }
 
+// -------------------------------------------------------------------
+
+// Client2Server_PlayerOffline_Ntf
+
 #endif  // !PROTOBUF_INLINE_NOT_IN_HEADERS
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

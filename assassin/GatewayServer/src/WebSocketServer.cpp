@@ -8,6 +8,30 @@
 
 #define HEARTBEAT_TIMEOUT 30
 
+const std::string ServerCommonReq(const std::string& sessionId, const MessageType type, const std::string& data)
+{
+    server::Server2Server_CommonMessage_Req req; 
+    req.set_session_id(sessionId);
+    req.set_type(type);
+    req.set_data(data);
+
+    std::string message;
+    req.SerializeToString(&message);
+    return message;
+}
+
+const std::string ClientCommonRes(const ErrorType error, const MessageType type, const std::string& data)
+{
+    client::Server2Client_CommonMessage_Res res;
+    res.set_error(error);
+    res.set_type(type);
+    res.set_data(data);
+
+    std::string message;
+    res.SerializeToString(&message);
+    return message;
+}
+
 WebSocketServer& WebSocketServer::getInstance()
 {
     static WebSocketServer instance;
@@ -175,31 +199,17 @@ void WebSocketServer::onMessage(websocketpp::connection_hdl hdl, WebServer::mess
                 return;
             }
 
-            server::Server2Server_CommonMessage_Req lobbyReq; 
-            lobbyReq.set_session_id(sessionId);
-            lobbyReq.set_type(req.type());
-            lobbyReq.set_data(req.data());
-
-            std::string message;
-            lobbyReq.SerializeToString(&message);
-
             LOG_INFO("MessageType: %d, SessionId:%s", msgType, getSessionIdByHandle(hdl).c_str());
 
+            std::string message = ServerCommonReq(sessionId, req.type(), req.data());
             lobbyConnection->sendMessage(message);
 
             LOG_INFO("Route message to LobbyServer for session %s: size=%zu bytes", sessionId.c_str(), message.size());
         }
         else
         {
-            client::Server2Client_CommonMessage_Res clientRes;
-            clientRes.set_error(ERROR_SYSTEM);
-            clientRes.set_type(req.type());
-
-            std::string message;
-            clientRes.SerializeToString(&message);
-
+            std::string message = ClientCommonRes(ERROR_SYSTEM, req.type(), "");
             sendMessageToClient(sessionId, message);
-
             LOG_ERROR("LobbyServer connection not established. Cannot forward message.");
         }
     }
@@ -310,17 +320,15 @@ void WebSocketServer::connectLobbyServer(const std::string& address)
                 //维护GatewayServer对LobbyServer的心跳
                 updateLobbyHeartBeat(address);
             }
+            else if (lobbyRes.type() == SERVER2SERVER_PLAYEROFFLINE_RES)
+            {
+                onPlayerOffline(lobbyRes.session_id(), lobbyRes.data());
+            }
             else
             {
                 LOG_INFO("Lobby server response client: type=%d error=%d, address=%s", lobbyRes.type(), lobbyRes.error(), address.c_str());
-                client::Server2Client_CommonMessage_Res clientRes;
-                clientRes.set_error(lobbyRes.error());
-                clientRes.set_type(lobbyRes.type());
-                clientRes.set_data(lobbyRes.data());
-
-                std::string resultMessage;
-                clientRes.SerializeToString(&resultMessage);
                 // 发送结果给客户端
+                std::string resultMessage = ClientCommonRes(lobbyRes.error(), lobbyRes.type(), lobbyRes.data());
                 sendMessageToClient(lobbyRes.session_id(), resultMessage);
             }
         });
@@ -427,13 +435,7 @@ void WebSocketServer::sendHeartBeatToLobby()
     req.set_timestamp(std::chrono::duration_cast<std::chrono::milliseconds>(
                 std::chrono::system_clock::now().time_since_epoch()).count());
 
-    server::Server2Server_CommonMessage_Req commonReq;
-    commonReq.set_type(SERVER2SERVER_HEARTBEAT_REQ);
-    commonReq.set_session_id("");
-    commonReq.set_data(req.SerializeAsString());
-
-    std::string message;
-    commonReq.SerializeToString(&message);
+    std::string message = ServerCommonReq("", SERVER2SERVER_HEARTBEAT_REQ, req.SerializeAsString());
 
     // 发送心跳消息给所有连接的 LobbyServers
     {
@@ -474,19 +476,31 @@ void WebSocketServer::onPlayerLogin(const websocketpp::connection_hdl hdl, const
         return;
     }
 
-    std::string sessionId = getPlayerSession(clientReq.code());
-    if (!sessionId.empty())
+    //登录
+    std::string sessionId = generateID();
+    connections[hdl] = sessionId;
+    LOG_DEBUG("receive Player Login request code:%s sessionId:%s", clientReq.code().c_str(), sessionId.c_str());
+
+    std::string oldSessionId = getPlayerSession(clientReq.code());
+    if (!oldSessionId.empty())
     {
-        LOG_WARN("Player online code:%s sessionId:%s", clientReq.code().c_str(), sessionId.c_str());
+        //有玩家在线 执行下线操作
+        LOG_WARN("Player online code:%s sessionId:%s", clientReq.code().c_str(), oldSessionId.c_str());
+        server::Server2Server_PlayerOffline_Req req; 
+        req.set_code(clientReq.code());
+        req.set_relogin(1);
+        std::string data;
+        req.SerializeToString(&data);
+        std::string message = ServerCommonReq(sessionId, SERVER2SERVER_PLAYEROFFLINE_REQ, data);
+        auto lobbyConnection = getLobbyConnectionBySessionId(oldSessionId);
+        if (!lobbyConnection)
+        {
+            LOG_ERROR("No LobbyConnection found for sessionId: %s", sessionId.c_str());
+            return;
+        }
+        lobbyConnection->sendMessage(message);
         return;
     }
-
-    sessionId = generateID();
-
-    //登录
-    connections[hdl] = sessionId;
-
-    LOG_DEBUG("receive Player Login request code:%s sessionId:%s", clientReq.code().c_str(), sessionId.c_str());
 
     updateSessionHeartBeat(sessionId);
 
@@ -500,34 +514,28 @@ void WebSocketServer::onPlayerLogin(const websocketpp::connection_hdl hdl, const
         break;
     }
 
-    client::Server2Client_CommonMessage_Res clientRes;
-    clientRes.set_type(SERVER2CLIENT_PLAYERLOGIN_RES);
+    std::string message;
     if (lobbyConnection)
     {
-        clientRes.set_error(COMMON_SUCCESS);
         sessionInfos[sessionId].connection = lobbyConnection;
-
-        client::Server2Client_PlayerLogin_Res res;
-        res.set_session_id(sessionId);
-
-        std::string data;
-        res.SerializeToString(&data);
-
-        clientRes.set_data(data);
 
         addPlayerSession(clientReq.code(), sessionId);
 
         sessionInfos[sessionId].code = clientReq.code();
 
+        client::Server2Client_PlayerLogin_Res res;
+        res.set_session_id(sessionId);
+        std::string data;
+        res.SerializeToString(&data);
+        message = ClientCommonRes(COMMON_SUCCESS, SERVER2CLIENT_PLAYERLOGIN_RES, data);
+
         LOG_INFO("Player Login success code:%s sessionId:%s", clientReq.code().c_str(), sessionId.c_str());
     }
     else
     {
-        clientRes.set_error(ERROR_SYSTEM);
+        message = ClientCommonRes(ERROR_SYSTEM, SERVER2CLIENT_PLAYERLOGIN_RES, "");
         LOG_ERROR("sessionId: %s get connection fail", sessionId.c_str());
     }
-    std::string message;
-    clientRes.SerializeToString(&message);
     sendMessageToClient(sessionId, message);
 }
 
@@ -550,16 +558,9 @@ void WebSocketServer::onHeartBeat(const websocketpp::connection_hdl hdl, const s
         std::string data;
         res.SerializeToString(&data);
 
-        client::Server2Client_CommonMessage_Res clientRes;
-        clientRes.set_error(COMMON_SUCCESS);
-        clientRes.set_type(SERVER2CLIENT_HEARTBEAT_RES);
-        clientRes.set_data(data);
-        std::string message;
-        clientRes.SerializeToString(&message);
-
-        LOG_DEBUG("Receive client session:%s heartbeat:%d", sessionId.c_str(), clientReq.timestamp());
-
+        std::string message = ClientCommonRes(COMMON_SUCCESS, SERVER2CLIENT_HEARTBEAT_RES, data);
         sendMessageToClient(sessionId, message);
+        LOG_DEBUG("Receive client session:%s heartbeat:%d", sessionId.c_str(), clientReq.timestamp());
     }
 }
 
@@ -625,5 +626,61 @@ void WebSocketServer::removePlayerSession(const std::string& code)
     else
     {
         LOG_INFO("DEL player success code:%s", code.c_str());
+    }
+}
+
+void WebSocketServer::onPlayerOffline(const std::string& sessionId, const std::string& msg)
+{
+    server::Server2Server_PlayerOffline_Res res;
+    if (!res.ParseFromString(msg))
+    {
+        //TBD待补充日志
+        return;
+    }
+
+    std::string oldSessionId = getPlayerSession(res.code());
+    if (res.relogin() == 0)
+    {
+        deleteSessionHeartBeat(oldSessionId);
+    }
+    else if (res.relogin() == 1)
+    {
+        deleteSessionHeartBeat(oldSessionId);
+        removeHdlBySession(oldSessionId);
+        updateSessionHeartBeat(sessionId);
+
+        std::shared_ptr<LobbyConnection> lobbyConnection = nullptr;
+        for (auto iter = lobbyConnections.begin(); iter != lobbyConnections.end(); ++iter)
+        {
+            if (!iter->second.connection)
+                continue;
+            iter->second.sessions.insert(sessionId);
+            lobbyConnection = iter->second.connection;
+            break;
+        }
+
+        std::string message;
+        if (lobbyConnection)
+        {
+            sessionInfos[sessionId].connection = lobbyConnection;
+
+            addPlayerSession(res.code(), sessionId);
+
+            sessionInfos[sessionId].code = res.code();
+
+            client::Server2Client_PlayerLogin_Res clientRes;
+            clientRes.set_session_id(sessionId);
+            std::string data;
+            clientRes.SerializeToString(&data);
+            message = ClientCommonRes(COMMON_SUCCESS, SERVER2CLIENT_PLAYERLOGIN_RES, data);
+
+            LOG_INFO("Player Login success code:%s sessionId:%s", res.code().c_str(), sessionId.c_str());
+        }
+        else
+        {
+            message = ClientCommonRes(ERROR_SYSTEM, SERVER2CLIENT_PLAYERLOGIN_RES, "");
+            LOG_ERROR("sessionId: %s get connection fail", sessionId.c_str());
+        }
+        sendMessageToClient(sessionId, message);
     }
 }

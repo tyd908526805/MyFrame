@@ -41,6 +41,8 @@ class Server2Server_CommonMessage_Req;
 class Server2Server_CommonMessage_Res;
 class Server2Server_HeartBeat_Req;
 class Server2Server_HeartBeat_Res;
+class Server2Server_PlayerOffline_Req;
+class Server2Server_PlayerOffline_Res;
 
 // ===================================================================
 
@@ -425,6 +427,194 @@ class Server2Server_HeartBeat_Res : public ::google::protobuf::Message /* @@prot
   void InitAsDefaultInstance();
   static Server2Server_HeartBeat_Res* default_instance_;
 };
+// -------------------------------------------------------------------
+
+class Server2Server_PlayerOffline_Req : public ::google::protobuf::Message /* @@protoc_insertion_point(class_definition:server.Server2Server_PlayerOffline_Req) */ {
+ public:
+  Server2Server_PlayerOffline_Req();
+  virtual ~Server2Server_PlayerOffline_Req();
+
+  Server2Server_PlayerOffline_Req(const Server2Server_PlayerOffline_Req& from);
+
+  inline Server2Server_PlayerOffline_Req& operator=(const Server2Server_PlayerOffline_Req& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const Server2Server_PlayerOffline_Req& default_instance();
+
+  void Swap(Server2Server_PlayerOffline_Req* other);
+
+  // implements Message ----------------------------------------------
+
+  inline Server2Server_PlayerOffline_Req* New() const { return New(NULL); }
+
+  Server2Server_PlayerOffline_Req* New(::google::protobuf::Arena* arena) const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const Server2Server_PlayerOffline_Req& from);
+  void MergeFrom(const Server2Server_PlayerOffline_Req& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* InternalSerializeWithCachedSizesToArray(
+      bool deterministic, ::google::protobuf::uint8* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const {
+    return InternalSerializeWithCachedSizesToArray(false, output);
+  }
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  void InternalSwap(Server2Server_PlayerOffline_Req* other);
+  private:
+  inline ::google::protobuf::Arena* GetArenaNoVirtual() const {
+    return _internal_metadata_.arena();
+  }
+  inline void* MaybeArenaPtr() const {
+    return _internal_metadata_.raw_arena_ptr();
+  }
+  public:
+
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional string code = 1;
+  void clear_code();
+  static const int kCodeFieldNumber = 1;
+  const ::std::string& code() const;
+  void set_code(const ::std::string& value);
+  void set_code(const char* value);
+  void set_code(const char* value, size_t size);
+  ::std::string* mutable_code();
+  ::std::string* release_code();
+  void set_allocated_code(::std::string* code);
+
+  // optional int32 relogin = 2;
+  void clear_relogin();
+  static const int kReloginFieldNumber = 2;
+  ::google::protobuf::int32 relogin() const;
+  void set_relogin(::google::protobuf::int32 value);
+
+  // @@protoc_insertion_point(class_scope:server.Server2Server_PlayerOffline_Req)
+ private:
+
+  ::google::protobuf::internal::InternalMetadataWithArena _internal_metadata_;
+  bool _is_default_instance_;
+  ::google::protobuf::internal::ArenaStringPtr code_;
+  ::google::protobuf::int32 relogin_;
+  mutable int _cached_size_;
+  friend void  protobuf_AddDesc_server_2eproto();
+  friend void protobuf_AssignDesc_server_2eproto();
+  friend void protobuf_ShutdownFile_server_2eproto();
+
+  void InitAsDefaultInstance();
+  static Server2Server_PlayerOffline_Req* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class Server2Server_PlayerOffline_Res : public ::google::protobuf::Message /* @@protoc_insertion_point(class_definition:server.Server2Server_PlayerOffline_Res) */ {
+ public:
+  Server2Server_PlayerOffline_Res();
+  virtual ~Server2Server_PlayerOffline_Res();
+
+  Server2Server_PlayerOffline_Res(const Server2Server_PlayerOffline_Res& from);
+
+  inline Server2Server_PlayerOffline_Res& operator=(const Server2Server_PlayerOffline_Res& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const Server2Server_PlayerOffline_Res& default_instance();
+
+  void Swap(Server2Server_PlayerOffline_Res* other);
+
+  // implements Message ----------------------------------------------
+
+  inline Server2Server_PlayerOffline_Res* New() const { return New(NULL); }
+
+  Server2Server_PlayerOffline_Res* New(::google::protobuf::Arena* arena) const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const Server2Server_PlayerOffline_Res& from);
+  void MergeFrom(const Server2Server_PlayerOffline_Res& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* InternalSerializeWithCachedSizesToArray(
+      bool deterministic, ::google::protobuf::uint8* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const {
+    return InternalSerializeWithCachedSizesToArray(false, output);
+  }
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  void InternalSwap(Server2Server_PlayerOffline_Res* other);
+  private:
+  inline ::google::protobuf::Arena* GetArenaNoVirtual() const {
+    return _internal_metadata_.arena();
+  }
+  inline void* MaybeArenaPtr() const {
+    return _internal_metadata_.raw_arena_ptr();
+  }
+  public:
+
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional string code = 1;
+  void clear_code();
+  static const int kCodeFieldNumber = 1;
+  const ::std::string& code() const;
+  void set_code(const ::std::string& value);
+  void set_code(const char* value);
+  void set_code(const char* value, size_t size);
+  ::std::string* mutable_code();
+  ::std::string* release_code();
+  void set_allocated_code(::std::string* code);
+
+  // optional int32 relogin = 2;
+  void clear_relogin();
+  static const int kReloginFieldNumber = 2;
+  ::google::protobuf::int32 relogin() const;
+  void set_relogin(::google::protobuf::int32 value);
+
+  // @@protoc_insertion_point(class_scope:server.Server2Server_PlayerOffline_Res)
+ private:
+
+  ::google::protobuf::internal::InternalMetadataWithArena _internal_metadata_;
+  bool _is_default_instance_;
+  ::google::protobuf::internal::ArenaStringPtr code_;
+  ::google::protobuf::int32 relogin_;
+  mutable int _cached_size_;
+  friend void  protobuf_AddDesc_server_2eproto();
+  friend void protobuf_AssignDesc_server_2eproto();
+  friend void protobuf_ShutdownFile_server_2eproto();
+
+  void InitAsDefaultInstance();
+  static Server2Server_PlayerOffline_Res* default_instance_;
+};
 // ===================================================================
 
 
@@ -691,7 +881,135 @@ inline void Server2Server_HeartBeat_Res::set_timestamp(::google::protobuf::int64
   // @@protoc_insertion_point(field_set:server.Server2Server_HeartBeat_Res.timestamp)
 }
 
+// -------------------------------------------------------------------
+
+// Server2Server_PlayerOffline_Req
+
+// optional string code = 1;
+inline void Server2Server_PlayerOffline_Req::clear_code() {
+  code_.ClearToEmptyNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+}
+inline const ::std::string& Server2Server_PlayerOffline_Req::code() const {
+  // @@protoc_insertion_point(field_get:server.Server2Server_PlayerOffline_Req.code)
+  return code_.GetNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+}
+inline void Server2Server_PlayerOffline_Req::set_code(const ::std::string& value) {
+  
+  code_.SetNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited(), value);
+  // @@protoc_insertion_point(field_set:server.Server2Server_PlayerOffline_Req.code)
+}
+inline void Server2Server_PlayerOffline_Req::set_code(const char* value) {
+  
+  code_.SetNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited(), ::std::string(value));
+  // @@protoc_insertion_point(field_set_char:server.Server2Server_PlayerOffline_Req.code)
+}
+inline void Server2Server_PlayerOffline_Req::set_code(const char* value, size_t size) {
+  
+  code_.SetNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited(),
+      ::std::string(reinterpret_cast<const char*>(value), size));
+  // @@protoc_insertion_point(field_set_pointer:server.Server2Server_PlayerOffline_Req.code)
+}
+inline ::std::string* Server2Server_PlayerOffline_Req::mutable_code() {
+  
+  // @@protoc_insertion_point(field_mutable:server.Server2Server_PlayerOffline_Req.code)
+  return code_.MutableNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+}
+inline ::std::string* Server2Server_PlayerOffline_Req::release_code() {
+  // @@protoc_insertion_point(field_release:server.Server2Server_PlayerOffline_Req.code)
+  
+  return code_.ReleaseNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+}
+inline void Server2Server_PlayerOffline_Req::set_allocated_code(::std::string* code) {
+  if (code != NULL) {
+    
+  } else {
+    
+  }
+  code_.SetAllocatedNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited(), code);
+  // @@protoc_insertion_point(field_set_allocated:server.Server2Server_PlayerOffline_Req.code)
+}
+
+// optional int32 relogin = 2;
+inline void Server2Server_PlayerOffline_Req::clear_relogin() {
+  relogin_ = 0;
+}
+inline ::google::protobuf::int32 Server2Server_PlayerOffline_Req::relogin() const {
+  // @@protoc_insertion_point(field_get:server.Server2Server_PlayerOffline_Req.relogin)
+  return relogin_;
+}
+inline void Server2Server_PlayerOffline_Req::set_relogin(::google::protobuf::int32 value) {
+  
+  relogin_ = value;
+  // @@protoc_insertion_point(field_set:server.Server2Server_PlayerOffline_Req.relogin)
+}
+
+// -------------------------------------------------------------------
+
+// Server2Server_PlayerOffline_Res
+
+// optional string code = 1;
+inline void Server2Server_PlayerOffline_Res::clear_code() {
+  code_.ClearToEmptyNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+}
+inline const ::std::string& Server2Server_PlayerOffline_Res::code() const {
+  // @@protoc_insertion_point(field_get:server.Server2Server_PlayerOffline_Res.code)
+  return code_.GetNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+}
+inline void Server2Server_PlayerOffline_Res::set_code(const ::std::string& value) {
+  
+  code_.SetNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited(), value);
+  // @@protoc_insertion_point(field_set:server.Server2Server_PlayerOffline_Res.code)
+}
+inline void Server2Server_PlayerOffline_Res::set_code(const char* value) {
+  
+  code_.SetNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited(), ::std::string(value));
+  // @@protoc_insertion_point(field_set_char:server.Server2Server_PlayerOffline_Res.code)
+}
+inline void Server2Server_PlayerOffline_Res::set_code(const char* value, size_t size) {
+  
+  code_.SetNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited(),
+      ::std::string(reinterpret_cast<const char*>(value), size));
+  // @@protoc_insertion_point(field_set_pointer:server.Server2Server_PlayerOffline_Res.code)
+}
+inline ::std::string* Server2Server_PlayerOffline_Res::mutable_code() {
+  
+  // @@protoc_insertion_point(field_mutable:server.Server2Server_PlayerOffline_Res.code)
+  return code_.MutableNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+}
+inline ::std::string* Server2Server_PlayerOffline_Res::release_code() {
+  // @@protoc_insertion_point(field_release:server.Server2Server_PlayerOffline_Res.code)
+  
+  return code_.ReleaseNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+}
+inline void Server2Server_PlayerOffline_Res::set_allocated_code(::std::string* code) {
+  if (code != NULL) {
+    
+  } else {
+    
+  }
+  code_.SetAllocatedNoArena(&::google::protobuf::internal::GetEmptyStringAlreadyInited(), code);
+  // @@protoc_insertion_point(field_set_allocated:server.Server2Server_PlayerOffline_Res.code)
+}
+
+// optional int32 relogin = 2;
+inline void Server2Server_PlayerOffline_Res::clear_relogin() {
+  relogin_ = 0;
+}
+inline ::google::protobuf::int32 Server2Server_PlayerOffline_Res::relogin() const {
+  // @@protoc_insertion_point(field_get:server.Server2Server_PlayerOffline_Res.relogin)
+  return relogin_;
+}
+inline void Server2Server_PlayerOffline_Res::set_relogin(::google::protobuf::int32 value) {
+  
+  relogin_ = value;
+  // @@protoc_insertion_point(field_set:server.Server2Server_PlayerOffline_Res.relogin)
+}
+
 #endif  // !PROTOBUF_INLINE_NOT_IN_HEADERS
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

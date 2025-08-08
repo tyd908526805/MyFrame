@@ -66,6 +66,9 @@ const ::google::protobuf::internal::GeneratedMessageReflection*
 const ::google::protobuf::Descriptor* Server2Client_GetSceneRewardInfo_Res_descriptor_ = NULL;
 const ::google::protobuf::internal::GeneratedMessageReflection*
   Server2Client_GetSceneRewardInfo_Res_reflection_ = NULL;
+const ::google::protobuf::Descriptor* Client2Server_PlayerOffline_Ntf_descriptor_ = NULL;
+const ::google::protobuf::internal::GeneratedMessageReflection*
+  Client2Server_PlayerOffline_Ntf_reflection_ = NULL;
 
 }  // namespace
 
@@ -303,6 +306,20 @@ void protobuf_AssignDesc_client_2eproto() {
       sizeof(Server2Client_GetSceneRewardInfo_Res),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_GetSceneRewardInfo_Res, _internal_metadata_),
       GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Server2Client_GetSceneRewardInfo_Res, _is_default_instance_));
+  Client2Server_PlayerOffline_Ntf_descriptor_ = file->message_type(15);
+  static const int Client2Server_PlayerOffline_Ntf_offsets_[1] = {
+  };
+  Client2Server_PlayerOffline_Ntf_reflection_ =
+    ::google::protobuf::internal::GeneratedMessageReflection::NewGeneratedMessageReflection(
+      Client2Server_PlayerOffline_Ntf_descriptor_,
+      Client2Server_PlayerOffline_Ntf::default_instance_,
+      Client2Server_PlayerOffline_Ntf_offsets_,
+      -1,
+      -1,
+      -1,
+      sizeof(Client2Server_PlayerOffline_Ntf),
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_PlayerOffline_Ntf, _internal_metadata_),
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Client2Server_PlayerOffline_Ntf, _is_default_instance_));
 }
 
 namespace {
@@ -346,6 +363,8 @@ void protobuf_RegisterTypes(const ::std::string&) {
       Client2Server_GetSceneRewardInfo_Req_descriptor_, &Client2Server_GetSceneRewardInfo_Req::default_instance());
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
       Server2Client_GetSceneRewardInfo_Res_descriptor_, &Server2Client_GetSceneRewardInfo_Res::default_instance());
+  ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
+      Client2Server_PlayerOffline_Ntf_descriptor_, &Client2Server_PlayerOffline_Ntf::default_instance());
 }
 
 }  // namespace
@@ -381,6 +400,8 @@ void protobuf_ShutdownFile_client_2eproto() {
   delete Client2Server_GetSceneRewardInfo_Req_reflection_;
   delete Server2Client_GetSceneRewardInfo_Res::default_instance_;
   delete Server2Client_GetSceneRewardInfo_Res_reflection_;
+  delete Client2Server_PlayerOffline_Ntf::default_instance_;
+  delete Client2Server_PlayerOffline_Ntf_reflection_;
 }
 
 void protobuf_AddDesc_client_2eproto() GOOGLE_ATTRIBUTE_COLD;
@@ -402,7 +423,7 @@ void protobuf_AddDesc_client_2eproto() {
     " \001(\t\"3\n\035Server2Client_PlayerLogin_Res\022\022\n"
     "\nsession_id\030\002 \001(\t\"0\n\033Client2Server_Heart"
     "Beat_Req\022\021\n\ttimestamp\030\001 \001(\003\"0\n\033Server2Cl"
-    "ient_HeartBeat_Res\022\021\n\ttimestamp\030\002 \001(\003\"%\n"
+    "ient_HeartBeat_Res\022\021\n\ttimestamp\030\001 \001(\003\"%\n"
     "#Client2Server_GetRandWeaponInfo_Req\"J\n#"
     "Server2Client_GetRandWeaponInfo_Res\022#\n\007w"
     "eapons\030\002 \003(\0132\022.RandBoxWeaponInfo\"7\n\"Clie"
@@ -415,7 +436,8 @@ void protobuf_AddDesc_client_2eproto() {
     ".PlayerInfo\"8\n$Client2Server_GetSceneRew"
     "ardInfo_Req\022\020\n\010scene_id\030\001 \001(\r\"D\n$Server2"
     "Client_GetSceneRewardInfo_Res\022\034\n\007rewards"
-    "\030\002 \003(\0132\013.RewardInfob\006proto3", 947);
+    "\030\002 \003(\0132\013.RewardInfo\"!\n\037Client2Server_Pla"
+    "yerOffline_Ntfb\006proto3", 982);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "client.proto", &protobuf_RegisterTypes);
   Client2Server_CommonMessage_Req::default_instance_ = new Client2Server_CommonMessage_Req();
@@ -433,6 +455,7 @@ void protobuf_AddDesc_client_2eproto() {
   Server2Client_GetPlayerInfo_Res::default_instance_ = new Server2Client_GetPlayerInfo_Res();
   Client2Server_GetSceneRewardInfo_Req::default_instance_ = new Client2Server_GetSceneRewardInfo_Req();
   Server2Client_GetSceneRewardInfo_Res::default_instance_ = new Server2Client_GetSceneRewardInfo_Res();
+  Client2Server_PlayerOffline_Ntf::default_instance_ = new Client2Server_PlayerOffline_Ntf();
   Client2Server_CommonMessage_Req::default_instance_->InitAsDefaultInstance();
   Server2Client_CommonMessage_Res::default_instance_->InitAsDefaultInstance();
   Client2Server_PlayerLogin_Req::default_instance_->InitAsDefaultInstance();
@@ -448,6 +471,7 @@ void protobuf_AddDesc_client_2eproto() {
   Server2Client_GetPlayerInfo_Res::default_instance_->InitAsDefaultInstance();
   Client2Server_GetSceneRewardInfo_Req::default_instance_->InitAsDefaultInstance();
   Server2Client_GetSceneRewardInfo_Res::default_instance_->InitAsDefaultInstance();
+  Client2Server_PlayerOffline_Ntf::default_instance_->InitAsDefaultInstance();
   ::google::protobuf::internal::OnShutdown(&protobuf_ShutdownFile_client_2eproto);
 }
 
@@ -2170,9 +2194,9 @@ bool Server2Client_HeartBeat_Res::MergePartialFromCodedStream(
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional int64 timestamp = 2;
-      case 2: {
-        if (tag == 16) {
+      // optional int64 timestamp = 1;
+      case 1: {
+        if (tag == 8) {
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::int64, ::google::protobuf::internal::WireFormatLite::TYPE_INT64>(
                  input, &timestamp_)));
@@ -2208,9 +2232,9 @@ failure:
 void Server2Client_HeartBeat_Res::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
   // @@protoc_insertion_point(serialize_start:client.Server2Client_HeartBeat_Res)
-  // optional int64 timestamp = 2;
+  // optional int64 timestamp = 1;
   if (this->timestamp() != 0) {
-    ::google::protobuf::internal::WireFormatLite::WriteInt64(2, this->timestamp(), output);
+    ::google::protobuf::internal::WireFormatLite::WriteInt64(1, this->timestamp(), output);
   }
 
   // @@protoc_insertion_point(serialize_end:client.Server2Client_HeartBeat_Res)
@@ -2219,9 +2243,9 @@ void Server2Client_HeartBeat_Res::SerializeWithCachedSizes(
 ::google::protobuf::uint8* Server2Client_HeartBeat_Res::InternalSerializeWithCachedSizesToArray(
     bool deterministic, ::google::protobuf::uint8* target) const {
   // @@protoc_insertion_point(serialize_to_array_start:client.Server2Client_HeartBeat_Res)
-  // optional int64 timestamp = 2;
+  // optional int64 timestamp = 1;
   if (this->timestamp() != 0) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteInt64ToArray(2, this->timestamp(), target);
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt64ToArray(1, this->timestamp(), target);
   }
 
   // @@protoc_insertion_point(serialize_to_array_end:client.Server2Client_HeartBeat_Res)
@@ -2232,7 +2256,7 @@ int Server2Client_HeartBeat_Res::ByteSize() const {
 // @@protoc_insertion_point(message_byte_size_start:client.Server2Client_HeartBeat_Res)
   int total_size = 0;
 
-  // optional int64 timestamp = 2;
+  // optional int64 timestamp = 1;
   if (this->timestamp() != 0) {
     total_size += 1 +
       ::google::protobuf::internal::WireFormatLite::Int64Size(
@@ -2312,7 +2336,7 @@ void Server2Client_HeartBeat_Res::InternalSwap(Server2Client_HeartBeat_Res* othe
 #if PROTOBUF_INLINE_NOT_IN_HEADERS
 // Server2Client_HeartBeat_Res
 
-// optional int64 timestamp = 2;
+// optional int64 timestamp = 1;
 void Server2Client_HeartBeat_Res::clear_timestamp() {
   timestamp_ = GOOGLE_LONGLONG(0);
 }
@@ -4390,6 +4414,187 @@ Server2Client_GetSceneRewardInfo_Res::rewards() const {
   // @@protoc_insertion_point(field_list:client.Server2Client_GetSceneRewardInfo_Res.rewards)
   return rewards_;
 }
+
+#endif  // PROTOBUF_INLINE_NOT_IN_HEADERS
+
+// ===================================================================
+
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+#endif  // !defined(_MSC_VER) || _MSC_VER >= 1900
+
+Client2Server_PlayerOffline_Ntf::Client2Server_PlayerOffline_Ntf()
+  : ::google::protobuf::Message(), _internal_metadata_(NULL) {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:client.Client2Server_PlayerOffline_Ntf)
+}
+
+void Client2Server_PlayerOffline_Ntf::InitAsDefaultInstance() {
+  _is_default_instance_ = true;
+}
+
+Client2Server_PlayerOffline_Ntf::Client2Server_PlayerOffline_Ntf(const Client2Server_PlayerOffline_Ntf& from)
+  : ::google::protobuf::Message(),
+    _internal_metadata_(NULL) {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:client.Client2Server_PlayerOffline_Ntf)
+}
+
+void Client2Server_PlayerOffline_Ntf::SharedCtor() {
+    _is_default_instance_ = false;
+  _cached_size_ = 0;
+}
+
+Client2Server_PlayerOffline_Ntf::~Client2Server_PlayerOffline_Ntf() {
+  // @@protoc_insertion_point(destructor:client.Client2Server_PlayerOffline_Ntf)
+  SharedDtor();
+}
+
+void Client2Server_PlayerOffline_Ntf::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+void Client2Server_PlayerOffline_Ntf::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ::google::protobuf::Descriptor* Client2Server_PlayerOffline_Ntf::descriptor() {
+  protobuf_AssignDescriptorsOnce();
+  return Client2Server_PlayerOffline_Ntf_descriptor_;
+}
+
+const Client2Server_PlayerOffline_Ntf& Client2Server_PlayerOffline_Ntf::default_instance() {
+  if (default_instance_ == NULL) protobuf_AddDesc_client_2eproto();
+  return *default_instance_;
+}
+
+Client2Server_PlayerOffline_Ntf* Client2Server_PlayerOffline_Ntf::default_instance_ = NULL;
+
+Client2Server_PlayerOffline_Ntf* Client2Server_PlayerOffline_Ntf::New(::google::protobuf::Arena* arena) const {
+  Client2Server_PlayerOffline_Ntf* n = new Client2Server_PlayerOffline_Ntf;
+  if (arena != NULL) {
+    arena->Own(n);
+  }
+  return n;
+}
+
+void Client2Server_PlayerOffline_Ntf::Clear() {
+// @@protoc_insertion_point(message_clear_start:client.Client2Server_PlayerOffline_Ntf)
+}
+
+bool Client2Server_PlayerOffline_Ntf::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!GOOGLE_PREDICT_TRUE(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:client.Client2Server_PlayerOffline_Ntf)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+  handle_unusual:
+    if (tag == 0 ||
+        ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+        ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+      goto success;
+    }
+    DO_(::google::protobuf::internal::WireFormatLite::SkipField(input, tag));
+  }
+success:
+  // @@protoc_insertion_point(parse_success:client.Client2Server_PlayerOffline_Ntf)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:client.Client2Server_PlayerOffline_Ntf)
+  return false;
+#undef DO_
+}
+
+void Client2Server_PlayerOffline_Ntf::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:client.Client2Server_PlayerOffline_Ntf)
+  // @@protoc_insertion_point(serialize_end:client.Client2Server_PlayerOffline_Ntf)
+}
+
+::google::protobuf::uint8* Client2Server_PlayerOffline_Ntf::InternalSerializeWithCachedSizesToArray(
+    bool deterministic, ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:client.Client2Server_PlayerOffline_Ntf)
+  // @@protoc_insertion_point(serialize_to_array_end:client.Client2Server_PlayerOffline_Ntf)
+  return target;
+}
+
+int Client2Server_PlayerOffline_Ntf::ByteSize() const {
+// @@protoc_insertion_point(message_byte_size_start:client.Client2Server_PlayerOffline_Ntf)
+  int total_size = 0;
+
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void Client2Server_PlayerOffline_Ntf::MergeFrom(const ::google::protobuf::Message& from) {
+// @@protoc_insertion_point(generalized_merge_from_start:client.Client2Server_PlayerOffline_Ntf)
+  if (GOOGLE_PREDICT_FALSE(&from == this)) {
+    ::google::protobuf::internal::MergeFromFail(__FILE__, __LINE__);
+  }
+  const Client2Server_PlayerOffline_Ntf* source = 
+      ::google::protobuf::internal::DynamicCastToGenerated<const Client2Server_PlayerOffline_Ntf>(
+          &from);
+  if (source == NULL) {
+  // @@protoc_insertion_point(generalized_merge_from_cast_fail:client.Client2Server_PlayerOffline_Ntf)
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+  // @@protoc_insertion_point(generalized_merge_from_cast_success:client.Client2Server_PlayerOffline_Ntf)
+    MergeFrom(*source);
+  }
+}
+
+void Client2Server_PlayerOffline_Ntf::MergeFrom(const Client2Server_PlayerOffline_Ntf& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:client.Client2Server_PlayerOffline_Ntf)
+  if (GOOGLE_PREDICT_FALSE(&from == this)) {
+    ::google::protobuf::internal::MergeFromFail(__FILE__, __LINE__);
+  }
+}
+
+void Client2Server_PlayerOffline_Ntf::CopyFrom(const ::google::protobuf::Message& from) {
+// @@protoc_insertion_point(generalized_copy_from_start:client.Client2Server_PlayerOffline_Ntf)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void Client2Server_PlayerOffline_Ntf::CopyFrom(const Client2Server_PlayerOffline_Ntf& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:client.Client2Server_PlayerOffline_Ntf)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool Client2Server_PlayerOffline_Ntf::IsInitialized() const {
+
+  return true;
+}
+
+void Client2Server_PlayerOffline_Ntf::Swap(Client2Server_PlayerOffline_Ntf* other) {
+  if (other == this) return;
+  InternalSwap(other);
+}
+void Client2Server_PlayerOffline_Ntf::InternalSwap(Client2Server_PlayerOffline_Ntf* other) {
+  _internal_metadata_.Swap(&other->_internal_metadata_);
+  std::swap(_cached_size_, other->_cached_size_);
+}
+
+::google::protobuf::Metadata Client2Server_PlayerOffline_Ntf::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = Client2Server_PlayerOffline_Ntf_descriptor_;
+  metadata.reflection = Client2Server_PlayerOffline_Ntf_reflection_;
+  return metadata;
+}
+
+#if PROTOBUF_INLINE_NOT_IN_HEADERS
+// Client2Server_PlayerOffline_Ntf
 
 #endif  // PROTOBUF_INLINE_NOT_IN_HEADERS
 

@@ -20,10 +20,11 @@ void HandlerManager::initHandlers()
 {
     //GatewayServer
     AddHandler(MessageType::SERVER2SERVER_HEARTBEAT_REQ, &HandlerManager::onHeartBeat);
+    AddHandler(MessageType::SERVER2SERVER_PLAYEROFFLINE_REQ, &HandlerManager::onPlayerOffline);
 
     //Client
-    AddHandler(MessageType::CLIENT2SERVER_COMMONMESSAGE_REQ, &HandlerManager::onCommonMessage);
-    AddHandler(MessageType::CLIENT2SERVER_PLAYERLOGIN_REQ , &HandlerManager::onPlayerLogin);
+    //AddHandler(MessageType::CLIENT2SERVER_COMMONMESSAGE_REQ, &HandlerManager::onCommonMessage);
+    //AddHandler(MessageType::CLIENT2SERVER_PLAYERLOGIN_REQ , &HandlerManager::onPlayerLogin);
     //AddHandler(MessageType::CLIENT2SERVER_HEARTBEAT_REQ, &HandlerManager::onHeartBeat);
     AddHandler(MessageType::CLIENT2SERVER_GETRANDWEAPONINFO_REQ, &HandlerManager::onGetRandWeaponInfo);
     AddHandler(MessageType::CLIENT2SERVER_SELECTRANDWEAPON_REQ, &HandlerManager::onSelectRandWeapon);
@@ -68,16 +69,23 @@ void HandlerManager::onHeartBeat(const std::string &sessionId, const server::Ser
     res.set_timestamp(msg.timestamp());
 
     std::string message;
-    if (!res.SerializeToString(&message))
-    {
-        LOG_ERROR("Failed to serialize response.");
-        return;
-    }
-
+    res.SerializeToString(&message);
     WebSocketServer::getInstance().updateGatewaySessionHeartBeat();
-    WebSocketServer::getInstance().sendMessageToClient(sessionId, SERVER2SERVER_HEARTBEAT_RES, COMMON_SUCCESS, message);
+    sendMessageToServer(sessionId, SERVER2SERVER_HEARTBEAT_RES, COMMON_SUCCESS, message);
 }
 
+void HandlerManager::onPlayerOffline(const std::string &sessionId, const server::Server2Server_PlayerOffline_Req& msg)
+{
+    LOG_DEBUG("onPlayerOffline");
+    server::Server2Server_PlayerOffline_Res res;
+    res.set_code(msg.code());
+    res.set_relogin(msg.relogin());
+    std::string message;
+    res.SerializeToString(&message);
+    sendMessageToServer(sessionId, SERVER2SERVER_PLAYEROFFLINE_RES, COMMON_SUCCESS, message);
+}
+
+/*
 void HandlerManager::onCommonMessage(const std::string &sessionId, const client::Client2Server_CommonMessage_Req& msg)
 {
     LOG_INFO("OnCommonMessage: %s", msg.data().c_str());
@@ -98,11 +106,10 @@ void HandlerManager::onPlayerLogin(const std::string &sessionId, const client::C
 {
     LOG_INFO("onPlayerLogin");
     // 处理选择随机武器的逻辑
-    std::string responsePayload;
-    client::Server2Client_PlayerLogin_Res response;
+    std::string message;
+    client::Server2Client_PlayerLogin_Res res;
     ErrorType error = COMMON_SUCCESS;
 
-    /*
     std::string charid = msg.charid();
     if (charid.empty())
     {
@@ -126,18 +133,10 @@ void HandlerManager::onPlayerLogin(const std::string &sessionId, const client::C
             LOG_INFO("%s login fail", charid.c_str());
         }
     }
-    */
-
-    if (!response.SerializeToString(&responsePayload))
-    {
-        LOG_ERROR("Failed to serialize response.");
-        return;
-    }
-
-    WebSocketServer::getInstance().sendMessageToClient(sessionId, SERVER2CLIENT_PLAYERLOGIN_RES, error, responsePayload);
+    res.SerializeToString(&message);
+    sendMessageToClient(sessionId, SERVER2CLIENT_PLAYERLOGIN_RES, error, message);
 }
 
-/*
 void HandlerManager::onHeartBeat(const std::string &sessionId, const client::Client2Server_HeartBeat_Req& msg)
 {
     LOG_INFO("onHeartBeat");
@@ -160,65 +159,63 @@ void HandlerManager::onGetRandWeaponInfo(const std::string &sessionId, const cli
 {
     LOG_INFO("OnGetRandWeaponInfo");
     // 处理随机武器信息请求的逻辑
-    client::Server2Client_GetRandWeaponInfo_Res response;
-    RandBoxWeaponInfo* pInfo = response.add_weapons();
+    client::Server2Client_GetRandWeaponInfo_Res res;
+    RandBoxWeaponInfo* pInfo = res.add_weapons();
     pInfo->mutable_weapon()->set_id(1234);
     pInfo->set_ad(1);
     pInfo->set_price(112345);
 
-    std::string responsePayload;
-    if (!response.SerializeToString(&responsePayload))
-    {
-        LOG_ERROR("Failed to serialize response.");
-        return;
-    }
-
-    WebSocketServer::getInstance().sendMessageToClient(sessionId, SERVER2CLIENT_GETRANDWEAPONINFO_RES, COMMON_SUCCESS, responsePayload);
+    std::string message;
+    res.SerializeToString(&message);
+    sendMessageToClient(sessionId, SERVER2CLIENT_GETRANDWEAPONINFO_RES, COMMON_SUCCESS, message);
 }
 
 void HandlerManager::onSelectRandWeapon(const std::string &sessionId, const client::Client2Server_SelectRandWeapon_Req& msg)
 {
     LOG_INFO("OnSelectRandWeapon");
     // 处理选择随机武器的逻辑
-    client::Server2Client_SelectRandWeapon_Res response;
+    client::Server2Client_SelectRandWeapon_Res res;
 
-    std::string responsePayload;
-    if (!response.SerializeToString(&responsePayload))
-    {
-        LOG_ERROR("Failed to serialize response.");
-        return;
-    }
-
-    WebSocketServer::getInstance().sendMessageToClient(sessionId, SERVER2CLIENT_SELECTRANDWEAPON_RES, COMMON_SUCCESS, responsePayload);
+    std::string message;
+    res.SerializeToString(&message);
+    sendMessageToClient(sessionId, SERVER2CLIENT_SELECTRANDWEAPON_RES, COMMON_SUCCESS, message);
 }
 
 void HandlerManager::onGetPlayerInfo(const std::string &sessionId, const client::Client2Server_GetPlayerInfo_Req& msg)
 {
     LOG_INFO("OnGetPlayerInfo");
-    client::Server2Client_GetPlayerInfo_Res response;
+    client::Server2Client_GetPlayerInfo_Res res;
 
-    std::string responsePayload;
-    if (!response.SerializeToString(&responsePayload))
-    {
-        LOG_ERROR("Failed to serialize response.");
-        return;
-    }
-
-    WebSocketServer::getInstance().sendMessageToClient(sessionId, SERVER2CLIENT_GETPLAYERINFO_RES, COMMON_SUCCESS, responsePayload);
+    std::string message;
+    res.SerializeToString(&message);
+    sendMessageToClient(sessionId, SERVER2CLIENT_GETPLAYERINFO_RES, COMMON_SUCCESS, message);
 }
 
 void HandlerManager::onGetSceneRewardInfo(const std::string &sessionId, const client::Client2Server_GetSceneRewardInfo_Req& msg)
 {
     LOG_INFO("OnGetSceneRewardInfo");
     // 处理场景奖励信息的逻辑
-    client::Server2Client_GetSceneRewardInfo_Res response;
+    client::Server2Client_GetSceneRewardInfo_Res res;
 
-    std::string responsePayload;
-    if (!response.SerializeToString(&responsePayload))
-    {
-        LOG_ERROR("Failed to serialize response.");
+    std::string message;
+    res.SerializeToString(&message);
+    sendMessageToClient(sessionId, SERVER2CLIENT_GETSCENEREWARDINFO_RES, COMMON_SUCCESS, message);
+}
+
+void HandlerManager::sendMessageToServer(const std::string& sessionId, MessageType type, ErrorType error, const std::string& message)
+{
+    if (static_cast<int>(type) > 1000)
         return;
-    }
 
-    WebSocketServer::getInstance().sendMessageToClient(sessionId, SERVER2CLIENT_GETSCENEREWARDINFO_RES, COMMON_SUCCESS, responsePayload);
+    WebSocketServer::getInstance().sendMessageToClient(sessionId, type, error, message);
+}
+void HandlerManager::sendMessageToClient(const std::string& sessionId, MessageType type, ErrorType error, const std::string& message)
+{
+    if (sessionId.empty())
+        return;
+
+    if (static_cast<int>(type) <= 1000)
+        return;
+
+    WebSocketServer::getInstance().sendMessageToClient(sessionId, type, error, message);
 }

@@ -37,10 +37,12 @@ message Server2Server_HeartBeat_Res
 message Server2Server_PlayerOffline_Req
 {
     string code         = 1;
+    int32 relogin       = 2; //0:玩家下线 1:玩家顶号
 }
 
 //应答-玩家下线
 message Server2Server_PlayerOffline_Res
 {
     string code         = 1;
+    int32 relogin       = 2; //0:玩家下线 1:玩家顶号
 }

@@ -56,7 +56,7 @@ void LobbyConnection::sendMessage(const std::string& message)
     if (ec) {
         LOG_ERROR("LobbyServerConnection send failed: %s", ec.message().c_str());
     } else {
-        LOG_INFO("Sent message to LobbyServer %s: size=%zu bytes", m_uri.c_str(), message.size());
+        //LOG_INFO("Sent message to LobbyServer %s: size=%zu bytes", m_uri.c_str(), message.size());
     }
 }
 

@@ -43,9 +43,10 @@ class HandlerManager
 
         // 协议处理
         void onHeartBeat(const std::string &sessionId, const server::Server2Server_HeartBeat_Req& msg);
+        void onPlayerOffline(const std::string &sessionId, const server::Server2Server_PlayerOffline_Req& msg);
 
-        void onCommonMessage(const std::string &sessionId, const client::Client2Server_CommonMessage_Req& msg);
-        void onPlayerLogin(const std::string &sessionId, const client::Client2Server_PlayerLogin_Req& msg);
+        //void onCommonMessage(const std::string &sessionId, const client::Client2Server_CommonMessage_Req& msg);
+        //void onPlayerLogin(const std::string &sessionId, const client::Client2Server_PlayerLogin_Req& msg);
         //void onHeartBeat(const std::string &sessionId, const client::Client2Server_HeartBeat_Req& msg);
         void onGetRandWeaponInfo(const std::string &sessionId, const client::Client2Server_GetRandWeaponInfo_Req& msg);
         void onSelectRandWeapon(const std::string &sessionId, const client::Client2Server_SelectRandWeapon_Req& msg);
@@ -55,6 +56,9 @@ class HandlerManager
     private:
         HandlerManager();
         ~HandlerManager();
+
+        void sendMessageToServer(const std::string& sessionId, MessageType type, ErrorType error, const std::string& message);
+        void sendMessageToClient(const std::string& sessionId, MessageType type, ErrorType error, const std::string& message);
 
         std::unordered_map<MessageType, std::function<void(const std::string&, const std::string&)>> handlers;
 };
