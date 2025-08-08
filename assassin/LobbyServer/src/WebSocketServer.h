@@ -45,6 +45,8 @@ class WebSocketServer {
 
         std::string getSessionIdByHandle(const websocketpp::connection_hdl hdl);
 
+        void updateGatewaySessionHeartBeat();
+
         void updateSessionHeartBeat(const std::string& sessionId);
 
         void deleteSessionHeartBeat(const std::string& sessionId);

@@ -4,7 +4,8 @@
 #include "Common.h"
 #include "Log.h"
 
-Logger::Logger() : currentLevel(INFO)
+//Logger::Logger() : currentLevel(INFO)
+Logger::Logger() : currentLevel(DEBUG)
 {
 }
 

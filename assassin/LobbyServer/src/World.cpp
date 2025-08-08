@@ -72,6 +72,7 @@ void World::setupTimers()
 {
     struct timeval oneSecondTimeout = {1, 0};
     struct timeval fiveSecondTimeout = {5, 0};
+    struct timeval tenSecondTimeout = {10, 0};
 
     // 1秒定时器
     struct event* oneSecondEvent = event_new(base, -1, EV_PERSIST, oneSecondCallback, this);
@@ -82,6 +83,11 @@ void World::setupTimers()
     struct event* fiveSecondEvent = event_new(base, -1, EV_PERSIST, fiveSecondCallback, this);
     if (fiveSecondEvent)
         event_add(fiveSecondEvent, &fiveSecondTimeout);
+
+    // 5秒定时器
+    struct event* tenSecondEvent = event_new(base, -1, EV_PERSIST, tenSecondCallback, this);
+    if (tenSecondEvent)
+        event_add(tenSecondEvent, &tenSecondTimeout);
 }
 
 // 1秒定时器回调
@@ -90,7 +96,7 @@ void World::oneSecondCallback(evutil_socket_t, short, void* arg)
     World* world = static_cast<World*>(arg);
     if (world)
     {
-        LOG_INFO("1-second timer triggered.");
+        LOG_DEBUG("1-second timer triggered.");
         // 这里可以实现每秒需要处理的逻辑
     }
 }
@@ -101,7 +107,17 @@ void World::fiveSecondCallback(evutil_socket_t, short, void* arg)
     World* world = static_cast<World*>(arg);
     if (world)
     {
-        LOG_INFO("5-second timer triggered.");
+        LOG_DEBUG("5-second timer triggered.");
+    }
+}
+
+// 10秒定时器回调
+void World::tenSecondCallback(evutil_socket_t, short, void* arg)
+{
+    World* world = static_cast<World*>(arg);
+    if (world)
+    {
+        LOG_DEBUG("10-second timer triggered.");
         // 这里可以实现每5秒需要处理的逻辑，比如心跳检测
         world->checkHeartbeat();
     }
@@ -113,7 +129,7 @@ void World::signalCallback(evutil_socket_t, short, void* arg)
     World* world = static_cast<World*>(arg);
     if (world)
     {
-        LOG_INFO("SIGINT received. Stopping World event loop.");
+        LOG_DEBUG("SIGINT received. Stopping World event loop.");
         world->stop();
     }
 }
@@ -122,6 +138,6 @@ void World::signalCallback(evutil_socket_t, short, void* arg)
 void World::checkHeartbeat()
 {
     // 这里实现心跳检测逻辑
-    LOG_INFO("Checking client heartbeats...");
+    LOG_DEBUG("Checking client heartbeats...");
     WebSocketServer::getInstance().checkHeartbeat();
 }

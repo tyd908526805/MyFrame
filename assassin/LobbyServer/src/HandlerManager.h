@@ -11,6 +11,7 @@
 #include "WebSocketServer.h"
 
 #include "../proto/client.pb.h"
+#include "../proto/server.pb.h"
 #include "../proto/common.pb.h"
 
 // 事件处理类
@@ -41,9 +42,11 @@ class HandlerManager
         void handleMessage(const std::string &sessionId, const std::string& payload);
 
         // 协议处理
+        void onHeartBeat(const std::string &sessionId, const server::Server2Server_HeartBeat_Req& msg);
+
         void onCommonMessage(const std::string &sessionId, const client::Client2Server_CommonMessage_Req& msg);
         void onPlayerLogin(const std::string &sessionId, const client::Client2Server_PlayerLogin_Req& msg);
-        void onHeartBeat(const std::string &sessionId, const client::Client2Server_HeartBeat_Req& msg);
+        //void onHeartBeat(const std::string &sessionId, const client::Client2Server_HeartBeat_Req& msg);
         void onGetRandWeaponInfo(const std::string &sessionId, const client::Client2Server_GetRandWeaponInfo_Req& msg);
         void onSelectRandWeapon(const std::string &sessionId, const client::Client2Server_SelectRandWeapon_Req& msg);
         void onGetPlayerInfo(const std::string &sessionId, const client::Client2Server_GetPlayerInfo_Req& msg);

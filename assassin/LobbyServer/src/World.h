@@ -32,6 +32,9 @@ class World
         // 5秒定时器回调
         static void fiveSecondCallback(evutil_socket_t, short, void* arg);
 
+        // 10秒定时器回调
+        static void tenSecondCallback(evutil_socket_t, short, void* arg);
+
         // SIGINT 信号回调
         static void signalCallback(evutil_socket_t, short, void* arg);
 

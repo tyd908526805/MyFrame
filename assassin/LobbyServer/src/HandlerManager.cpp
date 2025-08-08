@@ -18,9 +18,13 @@ HandlerManager& HandlerManager::getInstance()
 
 void HandlerManager::initHandlers() 
 {
+    //GatewayServer
+    AddHandler(MessageType::SERVER2SERVER_HEARTBEAT_REQ, &HandlerManager::onHeartBeat);
+
+    //Client
     AddHandler(MessageType::CLIENT2SERVER_COMMONMESSAGE_REQ, &HandlerManager::onCommonMessage);
     AddHandler(MessageType::CLIENT2SERVER_PLAYERLOGIN_REQ , &HandlerManager::onPlayerLogin);
-    AddHandler(MessageType::CLIENT2SERVER_HEARTBEAT_REQ, &HandlerManager::onHeartBeat);
+    //AddHandler(MessageType::CLIENT2SERVER_HEARTBEAT_REQ, &HandlerManager::onHeartBeat);
     AddHandler(MessageType::CLIENT2SERVER_GETRANDWEAPONINFO_REQ, &HandlerManager::onGetRandWeaponInfo);
     AddHandler(MessageType::CLIENT2SERVER_SELECTRANDWEAPON_REQ, &HandlerManager::onSelectRandWeapon);
     AddHandler(MessageType::CLIENT2SERVER_GETPLAYERINFO_REQ, &HandlerManager::onGetPlayerInfo);
@@ -30,7 +34,7 @@ void HandlerManager::initHandlers()
 void HandlerManager::handleMessage(const std::string &sessionId, const std::string& payload)
 {
     // 首先解析出消息类型
-    server::Gateway2Lobby_CommonMessage_Req gateReq;
+    server::Server2Server_CommonMessage_Req gateReq;
     if (!gateReq.ParseFromString(payload)) 
     {
         LOG_ERROR("handleMessage parse CommonMessage error");
@@ -55,6 +59,23 @@ void HandlerManager::handleMessage(const std::string &sessionId, const std::stri
     {
         LOG_ERROR("no handler found for message type: %d", static_cast<int>(msgType));
     }
+}
+
+void HandlerManager::onHeartBeat(const std::string &sessionId, const server::Server2Server_HeartBeat_Req& msg)
+{
+    LOG_INFO("onHeartBeat");
+    server::Server2Server_HeartBeat_Res res;
+    res.set_timestamp(msg.timestamp());
+
+    std::string message;
+    if (!res.SerializeToString(&message))
+    {
+        LOG_ERROR("Failed to serialize response.");
+        return;
+    }
+
+    WebSocketServer::getInstance().updateGatewaySessionHeartBeat();
+    WebSocketServer::getInstance().sendMessageToClient(sessionId, SERVER2SERVER_HEARTBEAT_RES, COMMON_SUCCESS, message);
 }
 
 void HandlerManager::onCommonMessage(const std::string &sessionId, const client::Client2Server_CommonMessage_Req& msg)
@@ -116,6 +137,7 @@ void HandlerManager::onPlayerLogin(const std::string &sessionId, const client::C
     WebSocketServer::getInstance().sendMessageToClient(sessionId, SERVER2CLIENT_PLAYERLOGIN_RES, error, responsePayload);
 }
 
+/*
 void HandlerManager::onHeartBeat(const std::string &sessionId, const client::Client2Server_HeartBeat_Req& msg)
 {
     LOG_INFO("onHeartBeat");
@@ -132,6 +154,7 @@ void HandlerManager::onHeartBeat(const std::string &sessionId, const client::Cli
     WebSocketServer::getInstance().sendMessageToClient(sessionId, SERVER2CLIENT_HEARTBEAT_RES, COMMON_SUCCESS, responsePayload);
     WebSocketServer::getInstance().updateSessionHeartBeat(sessionId);
 }
+*/
 
 void HandlerManager::onGetRandWeaponInfo(const std::string &sessionId, const client::Client2Server_GetRandWeaponInfo_Req& msg)
 {

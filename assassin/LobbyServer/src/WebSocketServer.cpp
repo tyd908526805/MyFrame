@@ -113,7 +113,7 @@ void WebSocketServer::onMessage(websocketpp::connection_hdl hdl, WebServer::mess
     }
 
     // 反序列化 Protobuf 请求消息
-    server::Gateway2Lobby_CommonMessage_Req gateReq;
+    server::Server2Server_CommonMessage_Req gateReq;
     if (!gateReq.ParseFromString(msg->get_payload()))
     {
         LOG_ERROR("Failed to parse RequestMessage.");
@@ -142,7 +142,7 @@ void WebSocketServer::sendMessageToClient(const std::string& sessionId, MessageT
         }
     }
 
-    server::Lobby2Gateway_CommonMessage_Res lobbyRes;
+    server::Server2Server_CommonMessage_Res lobbyRes;
     lobbyRes.set_error(error);
     lobbyRes.set_session_id(sessionId);
     lobbyRes.set_type(type);
@@ -176,6 +176,15 @@ std::string WebSocketServer::getSessionIdByHandle(const websocketpp::connection_
         return connections[hdl];
     else
         return "";
+}
+
+void WebSocketServer::updateGatewaySessionHeartBeat()
+{
+    if (gatewaySessionId.empty())
+        return;
+    lastHeartbeat[gatewaySessionId] = std::chrono::duration_cast<std::chrono::seconds>(
+                             std::chrono::system_clock::now().time_since_epoch())
+                             .count();
 }
 
 void WebSocketServer::updateSessionHeartBeat(const std::string &sessionId)
@@ -246,3 +255,4 @@ void WebSocketServer::removeHdlBySession(const std::string& sessionId)
         break;
     }
 }
+
