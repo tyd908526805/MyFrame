@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package server;
+
+import "common.proto";
+
+//请求-通用消息
+message Gateway2Lobby_CommonMessage_Req
+{
+    string session_id   = 1; //客户端的会话id
+    MessageType type    = 2; //消息类型
+    bytes data          = 3; //协议二进制数据
+}
+
+//应答-通用消息
+message Lobby2Gateway_CommonMessage_Res
+{
+    ErrorType error     = 1; //错误信息
+    string session_id   = 2; //客户端的会话id
+    MessageType type    = 3; //消息类型
+    bytes data          = 4; //协议二进制数据
+}
